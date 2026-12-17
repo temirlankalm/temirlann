@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://temr.dev/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="icon" type="image/jpeg" href="../reinhard.jpg">
 <style>
   @font-face {
@@ -29,46 +29,47 @@
   }
 
   :root {
-    --bg: #111111;
-    --card-bg: linear-gradient(180deg, #1f1f1f 0%, #171717 100%);
-    --card-border: rgba(255, 255, 255, 0.06);
-    --card-border-hover: rgba(255, 255, 255, 0.14);
-    --card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 20px rgba(0, 0, 0, 0.45);
-    
-    --text-primary: #ededed;
-    --text-secondary: #c5c5cb;
-    --text-muted: #8e8e93;
-    --text-dim: #606066;
-    
-    --radius-box: 18px;
-    
-    --font-heading: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-serif: "Newsreader", Georgia, serif;
+    --bg: #2c2c2b;
+    --ink: #ffffff;
+    --ink-soft: rgba(255, 255, 255, 0.84);
+    --ink-muted: rgba(255, 255, 255, 0.62);
+    --line: rgba(255, 255, 255, 0.16);
+    --underline: rgba(255, 255, 255, 0.36);
+    --underline-hover: #ffffff;
+    --accent: #762d2f;
+
+    --font-hand: "Agisuraya", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
   html {
     background-color: var(--bg);
-    color: var(--text-primary);
+    color: var(--ink);
+    scroll-behavior: smooth;
   }
 
   body {
     background-color: var(--bg);
-    color: var(--text-primary);
+    color: var(--ink);
     font-family: var(--font-body);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
-    min-height: 100vh;
+    min-height: 100svh;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: rgba(255, 255, 255, 0.22);
-    color: #fff;
+    background: rgba(118, 45, 47, 0.65);
+    color: #ffffff;
   }
 
   a {
@@ -76,216 +77,261 @@
     text-decoration: none;
   }
 
-  .wrap {
-    max-width: 680px;
-    margin: 0 auto;
-    padding: 52px 24px 84px;
+  a:focus-visible {
+    outline: 1px solid rgba(255, 255, 255, 0.7);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* Static Fixed Background + Monumental temir Mark */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    background-color: var(--bg);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 0;
+  }
+
+  .temir-mark {
+    position: absolute;
+    left: clamp(20px, 2.45vw, 56px);
+    bottom: clamp(24px, 7.1vh, 92px);
+    width: clamp(220px, 37vw, 720px);
+    max-width: calc(50vw - 40px);
+    height: auto;
+    display: block;
+  }
+
+  /* Right Half: Scrollable Essays Index in Clean White */
+  .right-content {
+    position: relative;
+    z-index: 1;
+    margin-left: 50%;
+    width: 50%;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(56px, 9vh, 112px) clamp(32px, 6vw, 96px) clamp(56px, 9vh, 112px) clamp(24px, 4.5vw, 64px);
+  }
+
+  .content-col {
+    width: 100%;
+    max-width: 480px;
     display: flex;
     flex-direction: column;
     gap: 32px;
-    box-sizing: border-box;
-    position: relative;
-    z-index: 2;
   }
 
-  /* Fade Animation */
+  /* Subtle Staggered Entrance */
   .fade {
     opacity: 0;
-    transform: translateY(12px);
-    animation: fadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    transform: translateY(10px);
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
-  .fade.d1 { animation-delay: 0.05s; }
-  .fade.d2 { animation-delay: 0.14s; }
+  .fade.d1 { animation-delay: 0.06s; }
+  .fade.d2 { animation-delay: 0.16s; }
+  .fade.d3 { animation-delay: 0.26s; }
 
   @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+    .fade {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
-  /* Header */
-  header {
+  /* Navigation */
+  .top-nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
   }
-
-  .logo {
-    font-family: "Agisuraya", "Newsreader", Georgia, serif;
-    font-size: clamp(26px, 4.5vw, 32px);
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: var(--text-primary);
-    text-transform: lowercase;
-    transition: opacity 0.18s ease;
-  }
-  .logo:hover { opacity: 0.85; }
 
   .back-link {
-    font-size: 13.5px;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-    color: var(--text-muted);
-    padding: 6px 14px;
-    border-radius: 9999px;
-    background: linear-gradient(180deg, #1c1c1c, #151515);
-    border: 1px solid var(--card-border);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 6px rgba(0, 0, 0, 0.3);
-    transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--underline);
+    padding-bottom: 1px;
+    transition: color 0.2s ease, border-color 0.2s ease;
   }
 
   .back-link:hover {
-    color: var(--text-primary);
-    transform: translateY(-1px);
-    border-color: var(--card-border-hover);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 10px rgba(0, 0, 0, 0.4);
+    color: var(--ink);
+    border-bottom-color: var(--underline-hover);
   }
 
   /* Title Block */
-  .title-block {
+  .intro-block {
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
 
   .page-title {
-    font-family: var(--font-heading);
-    font-size: clamp(34px, 5.5vw, 44px);
-    font-weight: 700;
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    color: var(--text-primary);
+    font-family: var(--font-hand);
+    font-size: clamp(28px, 3vw, 35px);
+    font-weight: 400;
+    letter-spacing: 0.015em;
+    line-height: 1.15;
+    color: var(--ink);
     text-transform: lowercase;
   }
 
   .page-desc {
-    font-size: 15px;
-    color: var(--text-muted);
-    line-height: 1.5;
+    font-size: 15.5px;
+    font-weight: 400;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    text-wrap: pretty;
   }
 
-  /* Essays List */
+  /* Editorial Essays Index */
   .essays-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
   }
 
-  .essay-card {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: var(--radius-box);
-    box-shadow: var(--card-shadow);
-    padding: 24px 26px;
+  .essay-item {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1),
-                border-color 0.18s ease;
+    gap: 8px;
+    padding: 22px 0;
+    border-top: 1px solid var(--line);
+    transition: border-color 0.2s ease;
   }
 
-  .essay-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--card-border-hover);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.6);
+  .essay-item:last-child {
+    border-bottom: 1px solid var(--line);
   }
 
-  .essay-card:active {
-    transform: translateY(1px);
-  }
-
-  .essay-top {
+  .essay-meta {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 12px;
   }
 
-  .essay-badge {
-    font-size: 11px;
-    font-weight: 700;
+  .essay-num {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 400;
+    color: var(--ink-muted);
     letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-  }
-
-  .arrow-icon {
-    font-size: 14px;
-    color: var(--text-dim);
-    transition: transform 0.18s ease, color 0.18s ease;
-  }
-
-  .essay-card:hover .arrow-icon {
-    transform: translate(2px, -2px);
-    color: var(--text-primary);
-  }
-
-  .essay-heading {
-    font-family: var(--font-heading);
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--text-primary);
     text-transform: lowercase;
   }
 
-  .essay-summary {
-    font-size: 14px;
-    color: var(--text-muted);
-    line-height: 1.5;
+  .essay-arrow {
+    font-size: 15px;
+    color: var(--ink-muted);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
   }
 
-  @media (max-width: 600px) {
-    .wrap {
-      padding: 32px 18px 64px;
-      gap: 24px;
+  .essay-title {
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    line-height: 1.35;
+    color: var(--ink);
+    text-transform: lowercase;
+  }
+
+  .essay-title span {
+    border-bottom: 1px solid var(--underline);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease;
+  }
+
+  .essay-summary {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .essay-item:hover .essay-title span {
+    border-bottom-color: var(--underline-hover);
+  }
+
+  .essay-item:hover .essay-arrow {
+    color: var(--ink);
+    transform: translate(2px, -2px);
+  }
+
+  /* Responsive: Static background stays fixed while essays list scrolls freely above it */
+  @media (max-width: 860px) {
+    .temir-mark {
+      left: 20px;
+      bottom: 24px;
+      width: min(74vw, 310px);
+      max-width: calc(100vw - 40px);
     }
-    .essay-card {
-      padding: 20px;
+
+    .right-content {
+      margin-left: 0;
+      width: 100%;
+      justify-content: flex-start;
+      padding: 52px 24px 168px;
+    }
+
+    .content-col {
+      max-width: 100%;
+      gap: 28px;
     }
   }
 </style>
 </head>
 <body>
 
-<div class="wrap">
-  <header class="fade d1">
-    <a class="logo" href="../index.html">temirlan kalmukhan</a>
-    <a class="back-link" href="../index.html">← back</a>
-  </header>
+<!-- Static fixed background canvas with temir mark anchored bottom-left -->
+<div class="bg-canvas" aria-hidden="true">
+  <img src="../temir-mark.svg" alt="" class="temir-mark" />
+</div>
 
-  <main style="display: flex; flex-direction: column; gap: 24px;">
-    <div class="title-block fade d1">
+<!-- Scrollable essays index in crisp white -->
+<main class="right-content">
+  <div class="content-col">
+    <nav class="top-nav fade d1" aria-label="navigation">
+      <a href="../index.html" class="back-link">← back</a>
+    </nav>
+
+    <header class="intro-block fade d2">
       <h1 class="page-title">essays</h1>
       <p class="page-desc">a collection of writing on economics, reflexivity, and forensic audits.</p>
-    </div>
+    </header>
 
-    <div class="essays-list fade d2">
-      <!-- Essay 1 -->
-      <a class="essay-card" href="the-economics-of-hot-air.html">
-        <div class="essay-top">
-          <span class="essay-badge">no. 2</span>
-          <span class="arrow-icon">↗</span>
+    <section class="essays-list fade d3" aria-label="essays list">
+      <a class="essay-item" href="the-economics-of-hot-air.html">
+        <div class="essay-meta">
+          <span class="essay-num">no. 2</span>
+          <span class="essay-arrow" aria-hidden="true">↗</span>
         </div>
-        <h2 class="essay-heading">the economics of hot air</h2>
+        <h2 class="essay-title"><span>the economics of hot air</span></h2>
         <p class="essay-summary">bachmanity, reflexivity, and the thermodynamics of dumb money</p>
       </a>
 
-      <!-- Essay 2 -->
-      <a class="essay-card" href="the-caped-capitalist.html">
-        <div class="essay-top">
-          <span class="essay-badge">no. 1</span>
-          <span class="arrow-icon">↗</span>
+      <a class="essay-item" href="the-caped-capitalist.html">
+        <div class="essay-meta">
+          <span class="essay-num">no. 1</span>
+          <span class="essay-arrow" aria-hidden="true">↗</span>
         </div>
-        <h2 class="essay-heading">the caped capitalist</h2>
+        <h2 class="essay-title"><span>the caped capitalist</span></h2>
         <p class="essay-summary">a forensic audit of bruce wayne's wealth — where, on the actual financials of wayne enterprises, does batman appear?</p>
       </a>
-    </div>
-  </main>
-</div>
+    </section>
+  </div>
+</main>
 
 </body>
 </html>
