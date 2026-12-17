@@ -75,6 +75,10 @@
     return v < min ? min : v > max ? max : v;
   }
 
+  function sound() {
+    return window.TemirSound || null;
+  }
+
   async function init() {
     let svgText;
     try {
@@ -231,6 +235,8 @@
         springHome: false,
         moved: false,
         lastTapTime: 0,
+        hitWallX: 0,
+        hitWallY: 0,
       };
 
       el.style.width = `${w.toFixed(2)}px`;
@@ -261,6 +267,8 @@
         piece.vy = 0;
         piece.vRot = 0;
         piece.targetScale = 1.06;
+        piece.hitWallX = 0;
+        piece.hitWallY = 0;
 
         // Respect exact grab point relative to live on-screen position
         piece.grabDX = e.clientX - piece.x;
@@ -280,6 +288,9 @@
         } catch {
           // fallback if synthetic pointer
         }
+
+        const sfx = sound();
+        if (sfx) sfx.pickup(piece.mass, piece.id === 'dot', piece.x + piece.w * 0.5);
 
         startLoop();
       });
@@ -332,6 +343,23 @@
           piece.dragVy = clamp((h1.y - h0.y) / hDt, -1800, 1800);
         }
 
+        // Tactile wall-edge tap when dragging directly into a viewport edge
+        const wallX = nextX < pad ? -1 : nextX > maxX ? 1 : 0;
+        const wallY = nextY < pad ? -1 : nextY > maxY ? 1 : 0;
+        let dragWallImpact = 0;
+        if (wallX !== 0 && wallX !== piece.hitWallX) {
+          dragWallImpact = Math.max(dragWallImpact, Math.abs(piece.dragVx) * 0.72);
+        }
+        if (wallY !== 0 && wallY !== piece.hitWallY) {
+          dragWallImpact = Math.max(dragWallImpact, Math.abs(piece.dragVy) * 0.72);
+        }
+        piece.hitWallX = wallX;
+        piece.hitWallY = wallY;
+        if (dragWallImpact > 0) {
+          const sfx = sound();
+          if (sfx) sfx.wallHit(piece.id, piece.mass, dragWallImpact, piece.id === 'dot', piece.x + piece.w * 0.5);
+        }
+
         // Gentle live pendulum tilt driven by horizontal drag speed
         const dx = rx - prevX;
         const dy = ry - prevY;
@@ -348,6 +376,8 @@
         piece.pointerId = null;
         piece.dragVx = 0;
         piece.dragVy = 0;
+        piece.hitWallX = 0;
+        piece.hitWallY = 0;
         piece.targetScale = 1;
         el.classList.remove('is-dragging');
 
@@ -389,6 +419,8 @@
         if (piece.y > maxY) { piece.y = maxY; piece.vy = -Math.abs(piece.vy) * 0.5; }
 
         piece.history = [];
+        const sfx = sound();
+        if (sfx) sfx.release(piece.mass, Math.hypot(piece.vx, piece.vy), piece.id === 'dot', piece.x + piece.w * 0.5);
         checkMovedState();
         startLoop();
       }
@@ -411,8 +443,12 @@
 
     function springAllHome() {
       const reduced = isReducedMotion();
+      let anyToReset = false;
       for (const p of pieces) {
         if (p.dragging) continue;
+        if (p.moved || Math.hypot(p.x - p.homeX, p.y - p.homeY) > 1 || Math.abs(p.rot) > 0.5) {
+          anyToReset = true;
+        }
         p.moved = false;
         if (reduced) {
           p.x = p.homeX;
@@ -426,6 +462,10 @@
         } else {
           p.springHome = true;
         }
+      }
+      if (anyToReset) {
+        const sfx = sound();
+        if (sfx) sfx.reset();
       }
       if (reduced) {
         setResetVisible(false);
@@ -502,6 +542,18 @@
 
               if (!a.dragging && Math.hypot(a.vx, a.vy) > 12) a.moved = true;
               if (!b.dragging && Math.hypot(b.vx, b.vy) > 12) b.moved = true;
+
+              const sfx = sound();
+              if (sfx) {
+                sfx.letterHit(
+                  `${a.id}:${b.id}`,
+                  a.mass,
+                  b.mass,
+                  Math.abs(velAlongNormal),
+                  a.id === 'dot' || b.id === 'dot',
+                  (ax + bx) * 0.5
+                );
+              }
             }
           }
         }
@@ -513,6 +565,10 @@
       lastTime = now;
 
       let active = false;
+      let anyDragging = false;
+      let maxDragSpeed = 0;
+      let dragMass = 1;
+      let dragCenterX = window.innerWidth * 0.5;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
       const pad = 8;
@@ -534,6 +590,13 @@
           p.rot += (p.targetRot - p.rot) * Math.min(1, dt * 14);
           p.dragVx *= Math.pow(0.82, dt * 60);
           p.dragVy *= Math.pow(0.82, dt * 60);
+          const dragSpd = Math.hypot(p.dragVx, p.dragVy);
+          anyDragging = true;
+          if (dragSpd > maxDragSpeed) {
+            maxDragSpeed = dragSpd;
+            dragMass = p.mass;
+            dragCenterX = p.x + p.w * 0.5;
+          }
           renderPiece(p);
           active = true;
           continue;
@@ -592,25 +655,35 @@
 
           const maxX = Math.max(pad, vw - p.w - pad);
           const maxY = Math.max(pad, vh - p.h - pad);
+          let wallImpact = 0;
 
           if (p.x < pad) {
+            wallImpact = Math.max(wallImpact, Math.abs(p.vx));
             p.x = pad;
             p.vx = Math.abs(p.vx) * p.restitution;
             p.vRot += clamp(p.vy * 0.08, -140, 140);
           } else if (p.x > maxX) {
+            wallImpact = Math.max(wallImpact, Math.abs(p.vx));
             p.x = maxX;
             p.vx = -Math.abs(p.vx) * p.restitution;
             p.vRot -= clamp(p.vy * 0.08, -140, 140);
           }
 
           if (p.y < pad) {
+            wallImpact = Math.max(wallImpact, Math.abs(p.vy));
             p.y = pad;
             p.vy = Math.abs(p.vy) * p.restitution;
             p.vRot -= clamp(p.vx * 0.08, -140, 140);
           } else if (p.y > maxY) {
+            wallImpact = Math.max(wallImpact, Math.abs(p.vy));
             p.y = maxY;
             p.vy = -Math.abs(p.vy) * p.restitution;
             p.vRot += clamp(p.vx * 0.08, -140, 140);
+          }
+
+          if (wallImpact > 0) {
+            const sfx = sound();
+            if (sfx) sfx.wallHit(p.id, p.mass, wallImpact, p.id === 'dot', p.x + p.w * 0.5);
           }
 
           active = true;
@@ -619,6 +692,11 @@
           p.vy = 0;
           p.vRot = 0;
         }
+      }
+
+      if (anyDragging) {
+        const sfx = sound();
+        if (sfx) sfx.updateSlide(maxDragSpeed, dragMass, dragCenterX);
       }
 
       if (active) {
