@@ -102,6 +102,7 @@
     bottom: clamp(24px, 7.1vh, 92px);
     width: clamp(220px, 37vw, 720px);
     max-width: calc(50vw - 40px);
+    aspect-ratio: 2257.31 / 666.06;
     height: auto;
     display: block;
   }
@@ -109,7 +110,8 @@
   /* Right Half: Scrollable Essays Index in Clean White */
   .right-content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
+    pointer-events: none;
     margin-left: 50%;
     width: 50%;
     min-height: 100svh;
@@ -125,6 +127,97 @@
     display: flex;
     flex-direction: column;
     gap: 32px;
+  }
+
+  .content-col a,
+  .content-col h1,
+  .content-col p {
+    pointer-events: auto;
+  }
+
+  /* Interactive Playable temir Letters */
+  .temir-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .temir-piece {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transform-origin: center center;
+  }
+
+  .temir-piece[data-piece="dot"]::after,
+  .temir-piece[data-piece="i"]::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+  }
+
+  .temir-piece.is-dragging {
+    cursor: grabbing;
+  }
+
+  .temir-piece svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform-origin: center center;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .temir-piece:not(.is-dragging):hover svg {
+      transform: scale(1.035);
+    }
+  }
+
+  .temir-reset {
+    position: fixed;
+    top: 26px;
+    left: clamp(20px, 2.45vw, 56px);
+    z-index: 3;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: lowercase;
+    color: var(--ink-muted);
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    padding: 2px 0;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease, border-color 180ms ease;
+  }
+
+  .temir-reset.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .temir-reset:hover {
+    color: var(--ink);
+    border-bottom-color: var(--underline-hover);
+  }
+
+  .temir-reset:active {
+    transform: scale(0.96);
   }
 
   /* Subtle Staggered Entrance */
@@ -289,6 +382,12 @@
       max-width: 100%;
       gap: 28px;
     }
+
+    .temir-reset {
+      top: 18px;
+      left: auto;
+      right: 24px;
+    }
   }
 </style>
 </head>
@@ -296,7 +395,7 @@
 
 <!-- Static fixed background canvas with temir mark anchored bottom-left -->
 <div class="bg-canvas" aria-hidden="true">
-  <img src="../temir-mark.svg" alt="" class="temir-mark" />
+  <img src="../temir-mark.svg" alt="" class="temir-mark" width="2257" height="666" />
 </div>
 
 <!-- Scrollable essays index in crisp white -->
@@ -333,5 +432,6 @@
   </div>
 </main>
 
+<script src="../temir-play.js" defer></script>
 </body>
 </html>
