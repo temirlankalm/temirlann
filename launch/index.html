@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>launch — temirlan kalmukhan</title>
+<meta name="description" content="Curated product launch videos. Watch inline, copy briefs for your agent, or connect via MCP.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="launch — temirlan kalmukhan">
+<meta property="og:description" content="Curated product launch videos with agent briefs, skill.md, and live MCP.">
+<meta property="og:url" content="https://temr.dev/launch">
+<meta property="og:image" content="https://temr.dev/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/jpeg" href="/reinhard.jpg">
+<style>
+  @font-face {
+    font-family: "Agisuraya";
+    src: url("/Agisuraya-Regular.woff") format("woff"),
+         url("/Agisuraya-Regular.ttf") format("truetype");
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #efeeee;
+    --surface: #e5e3e2;
+    --surface-hover: #dedcdb;
+    --card: #f6f5f4;
+    --ink: #2e3338;
+    --ink-soft: #4e545a;
+    --ink-muted: #848a92;
+    --line: rgba(78, 84, 90, 0.14);
+    --line-strong: rgba(46, 51, 56, 0.28);
+    --accent: #873033;
+    --rail-w: clamp(260px, 29vw, 430px);
+
+    --font-hand: "Agisuraya", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  body.modal-open { overflow: hidden; }
+
+  ::selection { background: rgba(78, 84, 90, 0.2); color: var(--ink); }
+
+  a { color: inherit; text-decoration: none; }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 1.5px solid rgba(46, 51, 56, 0.5);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Static Fixed Left temir Mark */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    background-color: var(--bg);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 0;
+  }
+
+  .temir-mark {
+    position: absolute;
+    left: clamp(20px, 2.4vw, 48px);
+    bottom: clamp(24px, 6.8vh, 84px);
+    width: clamp(200px, 23.5vw, 355px);
+    max-width: calc(var(--rail-w) - 48px);
+    aspect-ratio: 2257.31 / 666.06;
+    height: auto;
+    display: block;
+  }
+
+  /* Right Scrollable Content Pane */
+  .right-pane {
+    position: relative;
+    z-index: 1;
+    margin-left: var(--rail-w);
+    width: calc(100% - var(--rail-w));
+    min-height: 100svh;
+  }
+
+  .pane-inner {
+    max-width: 1020px;
+    padding: 0 clamp(24px, 3.6vw, 52px) 84px;
+  }
+
+  /* Entrance */
+  .fade {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .fade.d1 { animation-delay: 0.03s; }
+  .fade.d2 { animation-delay: 0.09s; }
+  .fade.d3 { animation-delay: 0.15s; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* Sticky Minimal Topbar inside Right Pane */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(239, 238, 238, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 0 clamp(24px, 3.6vw, 52px);
+  }
+
+  .topbar-inner {
+    max-width: 916px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .nav-link {
+    transition: color 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--ink);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* Lowkey top-right pill CTA */
+  .btn-nav-cta {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+    background: transparent;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .btn-nav-cta:hover {
+    background: var(--surface);
+    border-color: var(--ink);
+  }
+
+  /* Left-Aligned Minimal Hero inside Right Pane */
+  .hero {
+    padding: 26px 0 30px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .hero-title {
+    font-family: var(--font-hand);
+    font-size: clamp(40px, 4.2vw, 52px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+    text-transform: lowercase;
+    margin-bottom: 6px;
+  }
+
+  .hero-sub {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Lowkey single soft capsule search */
+  .hero-input {
+    width: 240px;
+    height: 38px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    padding: 0 16px;
+    transition: background 0.18s ease, border-color 0.18s ease, width 0.2s ease;
+  }
+
+  .hero-input::placeholder { color: var(--ink-muted); }
+
+  .hero-input:focus {
+    outline: none;
+    background: var(--card);
+    border-color: var(--line-strong);
+    width: 270px;
+  }
+
+  /* Lowkey Toolbar Bar (NO bordered pills) */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 18px;
+  }
+
+  .toolbar-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    min-width: 0;
+  }
+
+  .toolbar-tabs::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    font-size: 13px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    background: transparent;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.16s ease, background 0.16s ease;
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+
+  .tab-btn.is-active {
+    color: var(--ink);
+    background: var(--surface);
+    font-weight: 500;
+  }
+
+  .toolbar-count {
+    font-size: 13px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  /* Lowkey 2-Column Cinema Grid (Zero card boxes, zero text walls) */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 22px;
+  }
+
+  .film {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    isolation: isolate;
+    background: #141618;
+    cursor: pointer;
+  }
+
+  .stage-thumb {
+    position: absolute;
+    left: 0;
+    top: -17%;
+    width: 100%;
+    height: 134%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  }
+
+  .stage:hover .stage-thumb { transform: scale(1.025); }
+
+  .stage iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 12px;
+    z-index: 3;
+    background: #000;
+  }
+
+  .stage-play {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 17, 19, 0.08);
+    transition: background 0.2s ease;
+  }
+
+  .stage:hover .stage-play { background: rgba(15, 17, 19, 0.22); }
+
+  .play-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 999px;
+    background: rgba(239, 238, 238, 0.9);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .stage:hover .play-circle,
+  .stage:focus-within .play-circle {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .stage.is-playing .stage-play,
+  .stage.is-playing .stage-thumb {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Single quiet caption line under video */
+  .film-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 2px;
+  }
+
+  .film-meta {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .film-brand {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .film-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: left;
+  }
+
+  .film-title:hover { opacity: 0.72; }
+
+  .film-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .film-copy-link {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--ink-muted);
+    transition: color 0.16s ease;
+  }
+
+  .film-copy-link:hover { color: var(--ink); }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 64px 20px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  /* Lowkey Focus Lightbox Modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(28, 31, 34, 0.62);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+  }
+
+  .backdrop.is-open { display: flex; }
+
+  .theatre {
+    width: 100%;
+    max-width: 1040px;
+    max-height: calc(100svh - 56px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .theatre-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .theatre-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .theatre-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: #f4f3f2;
+  }
+
+  .theatre-brand {
+    font-size: 14px;
+    color: rgba(244, 243, 242, 0.58);
+  }
+
+  .theatre-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .t-btn {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 7px 14px;
+    border-radius: 999px;
+    color: #f4f3f2;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    transition: background 0.16s ease, border-color 0.16s ease;
+  }
+
+  .t-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.34);
+  }
+
+  .t-btn.primary {
+    background: #efeeee;
+    color: var(--ink);
+    border-color: #efeeee;
+  }
+
+  .t-btn.primary:hover { background: #fff; }
+
+  .t-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    color: #f4f3f2;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .t-close:hover { background: rgba(255, 255, 255, 0.16); }
+
+  .theatre-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #0d0e10;
+    flex-shrink: 0;
+  }
+
+  .theatre-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  .beats-strip {
+    background: rgba(239, 238, 238, 0.96);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .beat-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .beat-tab {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .beat-tab:hover { color: var(--ink); }
+
+  .beat-tab.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .beat-text {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  /* Minimal MCP Sheet Modal */
+  .mcp-dialog {
+    width: 100%;
+    max-width: 490px;
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 24px 64px rgba(18, 20, 22, 0.32);
+  }
+
+  .mcp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mcp-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .mcp-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mcp-close:hover { background: var(--surface); color: var(--ink); }
+
+  .mcp-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mcp-code-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+
+  .mcp-pre {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .mcp-copy {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .mcp-copy:hover { opacity: 0.88; }
+
+  .mcp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .mcp-foot-links {
+    display: flex;
+    gap: 14px;
+  }
+
+  .mcp-foot-links a:hover,
+  .mcp-foot-links button:hover { color: var(--ink); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 8px);
+    z-index: 80;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .mobile-mark {
+    display: none;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (max-width: 960px) {
+    .bg-canvas {
+      display: none;
+    }
+
+    .right-pane {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .topbar {
+      padding: 0 20px;
+    }
+
+    .pane-inner {
+      padding: 0 20px 48px;
+    }
+
+    .mobile-mark {
+      display: block;
+      width: min(56vw, 220px);
+      height: auto;
+      margin-top: 56px;
+    }
+  }
+
+  @media (max-width: 660px) {
+    .grid { grid-template-columns: 1fr; gap: 24px; }
+    .nav-left { gap: 14px; font-size: 13px; }
+    .btn-nav-cta { font-size: 12px; padding: 6px 12px; }
+    .hero { padding: 18px 0 22px; gap: 14px; }
+    .hero-input,
+    .hero-input:focus { width: 100%; }
+    .toolbar { gap: 12px; }
+    .backdrop { padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Static fixed temir mark anchored bottom-left -->
+<div class="bg-canvas" aria-hidden="true">
+  <img src="/temir-mark.svg" alt="" class="temir-mark" width="2257" height="666" />
+</div>
+
+<!-- Scrollable Launch Library on the right -->
+<div class="right-pane">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-left" aria-label="primary">
+        <a href="/" class="nav-link">← home</a>
+        <a href="/launch" class="nav-link is-active">launch</a>
+        <a href="/sites" class="nav-link">sites</a>
+        <a href="/essays" class="nav-link">essays</a>
+      </nav>
+      <div class="nav-right">
+        <button type="button" class="btn-nav-cta" id="openMcpBtn">connect mcp</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pane-inner">
+    <section class="hero fade d1">
+      <div>
+        <h1 class="hero-title">launch</h1>
+        <p class="hero-sub">best product launch videos, ready for your agent.</p>
+      </div>
+      <input type="search" id="searchInput" class="hero-input" placeholder="search films..." aria-label="Search launch videos">
+    </section>
+
+    <section class="toolbar fade d2" aria-label="filter">
+      <div class="toolbar-tabs" id="styleTabs" role="tablist" aria-label="filter by style">
+        <button type="button" class="tab-btn is-active" data-style="all" role="tab" aria-selected="true">all</button>
+        <button type="button" class="tab-btn" data-style="kinetic-ui" role="tab" aria-selected="false">kinetic</button>
+        <button type="button" class="tab-btn" data-style="editorial" role="tab" aria-selected="false">editorial</button>
+        <button type="button" class="tab-btn" data-style="cinema-3d" role="tab" aria-selected="false">cinema</button>
+        <button type="button" class="tab-btn" data-style="typography" role="tab" aria-selected="false">type</button>
+        <button type="button" class="tab-btn" data-style="founder-keynote" role="tab" aria-selected="false">keynote</button>
+      </div>
+      <span class="toolbar-count" id="countMeta">18 films</span>
+    </section>
+
+    <section class="grid fade d3" id="videoGrid" aria-live="polite"></section>
+    <img src="/temir-mark.svg" alt="" class="mobile-mark" width="2257" height="666" aria-hidden="true" />
+  </main>
+</div>
+
+<!-- Lowkey Theatre Lightbox -->
+<div class="backdrop" id="theatreBackdrop" role="dialog" aria-modal="true" aria-labelledby="theatreTitle">
+  <div class="theatre">
+    <div class="theatre-bar">
+      <div class="theatre-info">
+        <span class="theatre-title" id="theatreTitle"></span>
+        <span class="theatre-brand" id="theatreBrand"></span>
+      </div>
+      <div class="theatre-actions">
+        <button type="button" class="t-btn primary" id="theatreCopyBtn">copy brief</button>
+        <button type="button" class="t-btn" id="theatreMcpBtn">mcp</button>
+        <a href="#" target="_blank" rel="noopener" class="t-btn" id="theatreExtLink">visit ↗</a>
+        <button type="button" class="t-close" id="theatreCloseBtn" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="theatre-player" id="theatrePlayer"></div>
+    <div class="beats-strip" id="beatsStrip">
+      <div class="beat-tabs" id="beatTabs"></div>
+      <p class="beat-text" id="beatText"></p>
+    </div>
+  </div>
+</div>
+
+<!-- Minimal Connect MCP Modal -->
+<div class="backdrop" id="mcpBackdrop" role="dialog" aria-modal="true" aria-label="Connect MCP">
+  <div class="mcp-dialog">
+    <div class="mcp-head">
+      <span class="mcp-title">connect temr-launch</span>
+      <button type="button" class="mcp-close" id="mcpCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div class="mcp-tabs" id="mcpTabs">
+      <button type="button" class="tab-btn is-active" data-mcp="cli">cli</button>
+      <button type="button" class="tab-btn" data-mcp="json">mcp.json</button>
+      <button type="button" class="tab-btn" data-mcp="skill">skill</button>
+    </div>
+    <div class="mcp-code-wrap">
+      <pre class="mcp-pre" id="mcpPre"></pre>
+      <button type="button" class="mcp-copy" id="mcpCopyBtn">copy</button>
+    </div>
+    <div class="mcp-foot">
+      <span>temr.dev/launch/mcp</span>
+      <div class="mcp-foot-links">
+        <button type="button" id="copySkillRaw">copy skill.md</button>
+        <a href="/launch/skill.md" target="_blank" rel="noopener">skill.md ↗</a>
+        <a href="/mcp" target="_blank" rel="noopener">all mcp ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/sound-fx.js"></script>
+<script>
+(() => {
+  const MCP_SNIPPETS = {
+    cli: 'claude mcp add --transport http temr-launch https://temr.dev/launch/mcp',
+    json: JSON.stringify(
+      { mcpServers: { 'temr-launch': { url: 'https://temr.dev/launch/mcp' } } },
+      null,
+      2
+    ),
+    skill: 'mkdir -p .agents/skills/temr-launch && curl -sL https://temr.dev/launch/skill.md -o .agents/skills/temr-launch/SKILL.md',
+  };
+
+  let allVideos = [];
+  let activeStyle = 'all';
+  let searchQuery = '';
+  let activeMcpTab = 'cli';
+  let playingCardId = null;
+  let toastTimer = null;
+
+  const videoGrid = document.getElementById('videoGrid');
+  const countMeta = document.getElementById('countMeta');
+  const searchInput = document.getElementById('searchInput');
+  const theatreBackdrop = document.getElementById('theatreBackdrop');
+  const theatreTitle = document.getElementById('theatreTitle');
+  const theatreBrand = document.getElementById('theatreBrand');
+  const theatrePlayer = document.getElementById('theatrePlayer');
+  const theatreExtLink = document.getElementById('theatreExtLink');
+  const theatreCopyBtn = document.getElementById('theatreCopyBtn');
+  const theatreMcpBtn = document.getElementById('theatreMcpBtn');
+  const beatTabs = document.getElementById('beatTabs');
+  const beatText = document.getElementById('beatText');
+  const mcpBackdrop = document.getElementById('mcpBackdrop');
+  const mcpPre = document.getElementById('mcpPre');
+  const toastEl = document.getElementById('toast');
+
+  let currentTheatreVideo = null;
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 1800);
+  }
+
+  async function copyText(text, msg = 'copied') {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast(msg);
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatBrief(v) {
+    return [
+      `# ${v.brand} — ${v.title}`,
+      `URL: ${v.url}`,
+      `Style: ${v.style} · Duration: ${v.duration}`,
+      '',
+      `01 Hook: ${v.beats.hook}`,
+      `02 Demo: ${v.beats.demo}`,
+      `03 Proof: ${v.beats.proof}`,
+      `04 CTA: ${v.beats.cta}`,
+      '',
+      `Camera: ${v.motionGrammar.camera}`,
+      `Pacing: ${v.motionGrammar.pacing}`,
+      `Typography: ${v.motionGrammar.typography}`,
+      `Sound: ${v.motionGrammar.sound}`,
+      '',
+      `Prompt: ${v.agentPrompt}`,
+    ].join('\n');
+  }
+
+  function stopInlinePlayback() {
+    if (!playingCardId) return;
+    const prev = videoGrid.querySelector(`.stage[data-id="${CSS.escape(playingCardId)}"]`);
+    if (prev) {
+      const frame = prev.querySelector('iframe');
+      if (frame) frame.remove();
+      prev.classList.remove('is-playing');
+    }
+    playingCardId = null;
+  }
+
+  function playInline(id) {
+    const v = allVideos.find((item) => item.id === id);
+    if (!v) return;
+    if (playingCardId === id) return;
+    stopInlinePlayback();
+    const stage = videoGrid.querySelector(`.stage[data-id="${CSS.escape(id)}"]`);
+    if (!stage) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&color=white&playsinline=1`;
+    iframe.title = `${v.brand} — ${v.title}`;
+    iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    iframe.allowFullscreen = true;
+    stage.appendChild(iframe);
+    stage.classList.add('is-playing');
+    playingCardId = id;
+  }
+
+  function openTheatre(id, pushUrl = true) {
+    const v = allVideos.find((item) => item.id === id);
+    if (!v) return;
+    stopInlinePlayback();
+    currentTheatreVideo = v;
+
+    theatreTitle.textContent = v.title;
+    theatreBrand.textContent = v.brand;
+    theatreExtLink.href = v.url;
+    theatrePlayer.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.youtubeId)}?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&color=white&playsinline=1" title="${esc(v.brand)} — ${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+
+    const chapters = [
+      { key: 'hook', label: '01 hook', text: v.beats.hook },
+      { key: 'demo', label: '02 demo', text: v.beats.demo },
+      { key: 'proof', label: '03 proof', text: v.beats.proof },
+      { key: 'cta', label: '04 cta', text: v.beats.cta },
+      { key: 'motion', label: 'motion', text: `${v.motionGrammar.camera} ${v.motionGrammar.pacing}` },
+      { key: 'prompt', label: 'prompt', text: v.agentPrompt },
+    ];
+
+    beatTabs.innerHTML = chapters
+      .map((c, idx) => `<button type="button" class="beat-tab${idx === 0 ? ' is-active' : ''}" data-idx="${idx}">${c.label}</button>`)
+      .join('');
+    beatText.textContent = chapters[0].text;
+
+    beatTabs.onclick = (e) => {
+      const btn = e.target.closest('.beat-tab');
+      if (!btn) return;
+      beatTabs.querySelectorAll('.beat-tab').forEach((el) => el.classList.toggle('is-active', el === btn));
+      beatText.textContent = chapters[Number(btn.dataset.idx)].text;
+    };
+
+    theatreBackdrop.classList.add('is-open');
+    document.body.classList.add('modal-open');
+
+    if (pushUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('v', v.id);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function closeTheatre() {
+    theatreBackdrop.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    theatrePlayer.innerHTML = '';
+    currentTheatreVideo = null;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('v')) {
+      url.searchParams.delete('v');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function setMcpTab(tab) {
+    activeMcpTab = tab;
+    mcpPre.textContent = MCP_SNIPPETS[tab];
+    document.querySelectorAll('#mcpTabs .tab-btn').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.mcp === tab);
+    });
+  }
+
+  function openMcp() {
+    setMcpTab(activeMcpTab);
+    mcpBackdrop.classList.add('is-open');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeMcp() {
+    mcpBackdrop.classList.remove('is-open');
+    if (!theatreBackdrop.classList.contains('is-open')) {
+      document.body.classList.remove('modal-open');
+    }
+  }
+
+  function getFiltered() {
+    const q = searchQuery.trim().toLowerCase();
+    return allVideos.filter((v) => {
+      if (activeStyle !== 'all' && v.style !== activeStyle) return false;
+      if (!q) return true;
+      const hay = `${v.brand} ${v.title} ${v.style} ${v.category} ${(v.tags || []).join(' ')}`.toLowerCase();
+      return q.split(/\s+/).every((t) => hay.includes(t));
+    });
+  }
+
+  function renderGrid() {
+    stopInlinePlayback();
+    const list = getFiltered();
+    countMeta.textContent = `${list.length} ${list.length === 1 ? 'film' : 'films'}`;
+
+    if (list.length === 0) {
+      videoGrid.innerHTML = '<div class="empty">no matching films</div>';
+      return;
+    }
+
+    videoGrid.innerHTML = list
+      .map(
+        (v, idx) => `
+          <article class="film">
+            <div class="stage" data-id="${esc(v.id)}" data-play="${esc(v.id)}" role="button" tabindex="0" aria-label="Play ${esc(v.brand)} — ${esc(v.title)}">
+              <img class="stage-thumb" src="${esc(v.thumbnail)}" alt="${esc(v.brand)} — ${esc(v.title)}" loading="${idx < 4 ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" />
+              <div class="stage-play" aria-hidden="true">
+                <span class="play-circle">
+                  <svg width="15" height="17" viewBox="0 0 14 16" fill="currentColor"><path d="M1.8 1.2a.8.8 0 0 1 1.2-.68l10 6.8a.8.8 0 0 1 0 1.36l-10 6.8a.8.8 0 0 1-1.2-.68V1.2z"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="film-row">
+              <div class="film-meta">
+                <span class="film-brand">${esc(v.brand)}</span>
+                <button type="button" class="film-title" data-expand="${esc(v.id)}">${esc(v.title)}</button>
+              </div>
+              <div class="film-right">
+                <button type="button" class="film-copy-link" data-copy="${esc(v.id)}">copy</button>
+                <span>${esc(v.duration)}</span>
+              </div>
+            </div>
+          </article>
+        `
+      )
+      .join('');
+  }
+
+  videoGrid.addEventListener('click', (e) => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      e.stopPropagation();
+      const v = allVideos.find((i) => i.id === copyBtn.dataset.copy);
+      if (v) copyText(formatBrief(v), `copied ${v.brand} brief`);
+      return;
+    }
+    const expBtn = e.target.closest('[data-expand]');
+    if (expBtn) {
+      e.stopPropagation();
+      openTheatre(expBtn.dataset.expand);
+      return;
+    }
+    const playEl = e.target.closest('[data-play]');
+    if (playEl) {
+      playInline(playEl.dataset.play);
+    }
+  });
+
+  videoGrid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const playEl = e.target.closest('[data-play]');
+    if (playEl && e.target === playEl) {
+      e.preventDefault();
+      playInline(playEl.dataset.play);
+    }
+  });
+
+  document.getElementById('styleTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.tab-btn');
+    if (!btn) return;
+    activeStyle = btn.dataset.style;
+    document.querySelectorAll('#styleTabs .tab-btn').forEach((el) => {
+      const on = el === btn;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', String(on));
+    });
+    renderGrid();
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderGrid();
+  });
+
+  theatreCopyBtn.addEventListener('click', () => {
+    if (currentTheatreVideo) copyText(formatBrief(currentTheatreVideo), `copied ${currentTheatreVideo.brand} brief`);
+  });
+
+  theatreMcpBtn.addEventListener('click', () => {
+    if (currentTheatreVideo) {
+      copyText(
+        `Use temr-launch MCP (https://temr.dev/launch/mcp) -> get_launch_video({ "id": "${currentTheatreVideo.id}" })`,
+        'copied mcp call'
+      );
+    }
+  });
+
+  document.getElementById('theatreCloseBtn').addEventListener('click', closeTheatre);
+  theatreBackdrop.addEventListener('click', (e) => {
+    if (e.target === theatreBackdrop) closeTheatre();
+  });
+
+  document.getElementById('openMcpBtn').addEventListener('click', openMcp);
+  document.getElementById('mcpCloseBtn').addEventListener('click', closeMcp);
+  mcpBackdrop.addEventListener('click', (e) => {
+    if (e.target === mcpBackdrop) closeMcp();
+  });
+
+  document.getElementById('mcpTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mcp]');
+    if (btn) setMcpTab(btn.dataset.mcp);
+  });
+
+  document.getElementById('mcpCopyBtn').addEventListener('click', () => {
+    copyText(MCP_SNIPPETS[activeMcpTab], 'copied');
+  });
+
+  document.getElementById('copySkillRaw').addEventListener('click', async () => {
+    try {
+      const md = await (await fetch('/launch/skill.md')).text();
+      copyText(md, 'copied skill.md');
+    } catch {
+      showToast('failed');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (mcpBackdrop.classList.contains('is-open')) closeMcp();
+      else if (theatreBackdrop.classList.contains('is-open')) closeTheatre();
+      return;
+    }
+    if (e.key === '/' && document.activeElement !== searchInput && !document.body.classList.contains('modal-open')) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  fetch('/data/launch.json')
+    .then((r) => r.json())
+    .then((data) => {
+      allVideos = data.videos || [];
+      renderGrid();
+      const initialId = new URLSearchParams(window.location.search).get('v');
+      if (initialId) openTheatre(initialId, false);
+    })
+    .catch(() => {
+      videoGrid.innerHTML = '<div class="empty">failed to load library</div>';
+    });
+})();
+</script>
+</body>
+</html>

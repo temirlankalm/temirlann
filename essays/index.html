@@ -29,14 +29,14 @@
   }
 
   :root {
-    --bg: #2c2c2b;
-    --ink: #ffffff;
-    --ink-soft: rgba(255, 255, 255, 0.84);
-    --ink-muted: rgba(255, 255, 255, 0.62);
-    --line: rgba(255, 255, 255, 0.16);
-    --underline: rgba(255, 255, 255, 0.36);
-    --underline-hover: #ffffff;
-    --accent: #762d2f;
+    --bg: #efeeee;
+    --ink: #2e3338;
+    --ink-soft: #4e545a;
+    --ink-muted: #7c828a;
+    --line: rgba(78, 84, 90, 0.18);
+    --underline: rgba(78, 84, 90, 0.4);
+    --underline-hover: #2e3338;
+    --accent: #873033;
 
     --font-hand: "Agisuraya", Georgia, serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -68,8 +68,8 @@
   }
 
   ::selection {
-    background: rgba(118, 45, 47, 0.65);
-    color: #ffffff;
+    background: rgba(78, 84, 90, 0.2);
+    color: #2e3338;
   }
 
   a {
@@ -78,7 +78,7 @@
   }
 
   a:focus-visible {
-    outline: 1px solid rgba(255, 255, 255, 0.7);
+    outline: 1px solid rgba(46, 51, 56, 0.55);
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -249,6 +249,16 @@
   .top-nav {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .top-nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
   }
 
   .back-link {
@@ -274,10 +284,10 @@
 
   .page-title {
     font-family: var(--font-hand);
-    font-size: clamp(28px, 3vw, 35px);
+    font-size: clamp(34px, 3.8vw, 44px);
     font-weight: 400;
     letter-spacing: 0.015em;
-    line-height: 1.15;
+    line-height: 1.12;
     color: var(--ink);
     text-transform: lowercase;
   }
@@ -403,6 +413,10 @@
   <div class="content-col">
     <nav class="top-nav fade d1" aria-label="navigation">
       <a href="/" class="back-link">← back</a>
+      <div class="top-nav-right">
+        <a href="/launch" class="back-link">launch</a>
+        <a href="/sites" class="back-link">sites</a>
+      </div>
     </nav>
 
     <header class="intro-block fade d2">

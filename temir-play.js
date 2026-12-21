@@ -94,7 +94,7 @@
     doc.querySelectorAll('path[data-part]').forEach((p) => {
       pathMap.set(p.getAttribute('data-part'), {
         d: p.getAttribute('d'),
-        fill: p.getAttribute('fill') || '#1e1e1e',
+        fill: p.getAttribute('fill') || '#dad8d7',
         fillRule: p.getAttribute('fill-rule') || 'nonzero',
       });
     });

@@ -29,14 +29,14 @@
   }
 
   :root {
-    --bg: #2c2c2b;
-    --ink: #ffffff;
-    --ink-soft: rgba(255, 255, 255, 0.84);
-    --ink-muted: rgba(255, 255, 255, 0.62);
-    --line: rgba(255, 255, 255, 0.16);
-    --underline: rgba(255, 255, 255, 0.36);
-    --underline-hover: #ffffff;
-    --accent: #762d2f;
+    --bg: #efeeee;
+    --ink: #2e3338;
+    --ink-soft: #4e545a;
+    --ink-muted: #7c828a;
+    --line: rgba(78, 84, 90, 0.18);
+    --underline: rgba(78, 84, 90, 0.4);
+    --underline-hover: #2e3338;
+    --accent: #873033;
 
     --font-hand: "Agisuraya", Georgia, serif;
     --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -68,8 +68,8 @@
   }
 
   ::selection {
-    background: rgba(118, 45, 47, 0.65);
-    color: #ffffff;
+    background: rgba(78, 84, 90, 0.2);
+    color: #2e3338;
   }
 
   a {
@@ -78,7 +78,7 @@
   }
 
   a:focus-visible {
-    outline: 1px solid rgba(255, 255, 255, 0.7);
+    outline: 1px solid rgba(46, 51, 56, 0.55);
     outline-offset: 4px;
     border-radius: 2px;
   }
@@ -126,7 +126,7 @@
     max-width: 480px;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 30px;
   }
 
   .content-col a,
@@ -231,9 +231,10 @@
     animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   .fade.d1 { animation-delay: 0.06s; }
-  .fade.d2 { animation-delay: 0.16s; }
-  .fade.d3 { animation-delay: 0.26s; }
-  .fade.d4 { animation-delay: 0.36s; }
+  .fade.d2 { animation-delay: 0.14s; }
+  .fade.d3 { animation-delay: 0.22s; }
+  .fade.d4 { animation-delay: 0.30s; }
+  .fade.d5 { animation-delay: 0.38s; }
 
   @keyframes fadeUp {
     to {
@@ -259,10 +260,10 @@
 
   .name {
     font-family: var(--font-hand);
-    font-size: clamp(28px, 3vw, 35px);
+    font-size: clamp(34px, 3.8vw, 44px);
     font-weight: 400;
     letter-spacing: 0.015em;
-    line-height: 1.15;
+    line-height: 1.12;
     color: var(--ink);
     text-transform: lowercase;
   }
@@ -352,6 +353,64 @@
   .social-item:hover,
   .email-line a:hover {
     border-bottom-color: var(--underline-hover);
+  }
+
+  /* Libraries Index */
+  .lib-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--line);
+  }
+
+  .lib-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    transition: border-color 0.2s ease;
+  }
+
+  .lib-main {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    min-width: 0;
+  }
+
+  .lib-name {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--ink);
+    border-bottom: 1px solid var(--underline);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease;
+  }
+
+  .lib-desc {
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  .lib-meta {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.2s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .lib-row:hover .lib-name {
+    border-bottom-color: var(--underline-hover);
+  }
+
+  .lib-row:hover .lib-meta {
+    color: var(--ink);
+    transform: translateX(2px);
   }
 
   /* Essays Line */
@@ -461,13 +520,34 @@
       </div>
     </section>
 
-    <section class="section-block fade d3" aria-label="essays">
+    <section class="section-block fade d3" aria-label="libraries">
+      <div class="section-kicker">libraries</div>
+      <div class="lib-list">
+        <a href="/launch" class="lib-row">
+          <div class="lib-main">
+            <span class="lib-name">launch</span>
+            <span class="lib-desc">motion &amp; launch videos</span>
+          </div>
+          <span class="lib-meta">mcp + skill ↗</span>
+        </a>
+
+        <a href="/sites" class="lib-row">
+          <div class="lib-main">
+            <span class="lib-name">sites</span>
+            <span class="lib-desc">websites &amp; landings</span>
+          </div>
+          <span class="lib-meta">mcp + skill ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section-block fade d4" aria-label="essays">
       <p class="essays-note">
         on the side i write <a href="/essays" class="text-link">essays ↗</a>
       </p>
     </section>
 
-    <footer class="connect-wrap fade d4">
+    <footer class="connect-wrap fade d5">
       <div class="social-row">
         <a href="https://x.com/temirkalm" target="_blank" rel="noopener" class="social-item">x.com</a>
         <a href="https://www.linkedin.com/in/temr/" target="_blank" rel="noopener" class="social-item">linkedin</a>

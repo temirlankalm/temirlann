@@ -1,0 +1,22 @@
+# temr.dev — Temirlan Kalmukhan
+
+Personal site, essays, and curated agent-ready libraries by Temirlan Kalmukhan (16yo, Co-founder at Geko, prev. AI Engineer at White Hill Capital).
+
+## Pages
+- Home: https://temr.dev/
+- Launch Videos Library: https://temr.dev/launch
+- Websites & Landings Library: https://temr.dev/sites
+- Essays: https://temr.dev/essays
+
+## Agent MCP Endpoints (Streamable HTTP · JSON-RPC 2.0)
+- Unified MCP (launch + sites): https://temr.dev/mcp
+- Launch Videos MCP: https://temr.dev/launch/mcp
+- Websites & Landings MCP: https://temr.dev/sites/mcp
+
+## Agent Skills (SKILL.md)
+- Launch Videos Skill: https://temr.dev/launch/skill.md
+- Websites & Landings Skill: https://temr.dev/sites/skill.md
+
+## Structured JSON Catalogs
+- Launch Videos JSON: https://temr.dev/data/launch.json
+- Websites & Landings JSON: https://temr.dev/data/sites.json

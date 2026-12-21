@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sites — temirlan kalmukhan</title>
+<meta name="description" content="Curated benchmark websites & landings. Inspect palettes and sections, copy for your agent, or connect via MCP.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="sites — temirlan kalmukhan">
+<meta property="og:description" content="Curated websites & landings library with design tokens, section prompts, skill.md, and live MCP.">
+<meta property="og:url" content="https://temr.dev/sites">
+<meta property="og:image" content="https://temr.dev/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/jpeg" href="/reinhard.jpg">
+<style>
+  @font-face {
+    font-family: "Agisuraya";
+    src: url("/Agisuraya-Regular.woff") format("woff"),
+         url("/Agisuraya-Regular.ttf") format("truetype");
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #efeeee;
+    --surface: #e5e3e2;
+    --surface-hover: #dcdad9;
+    --card: #f6f5f4;
+    --ink: #2e3338;
+    --ink-soft: #4e545a;
+    --ink-muted: #848a92;
+    --line: rgba(78, 84, 90, 0.14);
+    --line-strong: rgba(46, 51, 56, 0.28);
+    --accent: #873033;
+    --rail-w: clamp(260px, 29vw, 430px);
+
+    --font-hand: "Agisuraya", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  body.modal-open { overflow: hidden; }
+
+  ::selection { background: rgba(78, 84, 90, 0.2); color: var(--ink); }
+
+  a { color: inherit; text-decoration: none; }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 1.5px solid rgba(46, 51, 56, 0.5);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Static Fixed Left temir Mark */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    background-color: var(--bg);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 0;
+  }
+
+  .temir-mark {
+    position: absolute;
+    left: clamp(20px, 2.4vw, 48px);
+    bottom: clamp(24px, 6.8vh, 84px);
+    width: clamp(200px, 23.5vw, 355px);
+    max-width: calc(var(--rail-w) - 48px);
+    aspect-ratio: 2257.31 / 666.06;
+    height: auto;
+    display: block;
+  }
+
+  /* Right Scrollable Content Pane */
+  .right-pane {
+    position: relative;
+    z-index: 1;
+    margin-left: var(--rail-w);
+    width: calc(100% - var(--rail-w));
+    min-height: 100svh;
+  }
+
+  .pane-inner {
+    max-width: 1020px;
+    padding: 0 clamp(24px, 3.6vw, 52px) 84px;
+  }
+
+  /* Entrance */
+  .fade {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .fade.d1 { animation-delay: 0.03s; }
+  .fade.d2 { animation-delay: 0.09s; }
+  .fade.d3 { animation-delay: 0.15s; }
+
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    .fade { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* Mobbin-Style Sticky Topbar inside Right Pane */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(239, 238, 238, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 0 clamp(24px, 3.6vw, 52px);
+  }
+
+  .topbar-inner {
+    max-width: 916px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .nav-link {
+    transition: color 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--ink);
+  }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .top-search {
+    width: 190px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    background: var(--surface);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 13.5px;
+    padding: 0 14px;
+    transition: background 0.16s ease, border-color 0.16s ease, width 0.2s ease;
+  }
+
+  .top-search::placeholder { color: var(--ink-muted); }
+
+  .top-search:focus {
+    outline: none;
+    background: var(--card);
+    border-color: var(--line-strong);
+    width: 230px;
+  }
+
+  /* Mobbin solid dark top-right pill CTA */
+  .btn-dark-pill {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: opacity 0.16s ease;
+  }
+
+  .btn-dark-pill:hover { opacity: 0.88; }
+
+  .btn-soft-pill {
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background 0.16s ease;
+  }
+
+  .btn-soft-pill:hover { background: var(--surface-hover); }
+
+  /* Left-Aligned Minimal Header inside Right Pane */
+  .hero {
+    padding: 26px 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .hero-title {
+    font-family: var(--font-hand);
+    font-size: clamp(40px, 4.2vw, 52px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+    text-transform: lowercase;
+  }
+
+  .hero-sub {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+
+  /* Mobbin Clean Underlined Tab Bar (ZERO bordered pills) */
+  .tabs-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 24px;
+  }
+
+  .tabs-scroll {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+
+  .cat-tab {
+    position: relative;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    padding: 11px 0;
+    white-space: nowrap;
+    transition: color 0.16s ease;
+  }
+
+  .cat-tab:hover { color: var(--ink); }
+
+  .cat-tab.is-active { color: var(--ink); }
+
+  .cat-tab.is-active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .tabs-count {
+    font-size: 13px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* Mobbin 3-Column Pure Visual Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 26px 20px;
+  }
+
+  .site-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .screen-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: pointer;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-item:hover .screen-frame {
+    transform: translateY(-2px);
+  }
+
+  .screen-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .screen-img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .site-item:hover .screen-img { transform: scale(1.025); }
+
+  /* Hover-only Mobbin Save/Copy pill pair */
+  .hover-actions {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .screen-frame:hover .hover-actions,
+  .screen-frame:focus-within .hover-actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .h-pill-dark {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: 0 4px 14px rgba(18, 20, 22, 0.24);
+  }
+
+  .h-pill-dark:hover { background: #1e2226; }
+
+  .h-pill-light {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(246, 245, 244, 0.92);
+    color: var(--ink);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(18, 20, 22, 0.14);
+  }
+
+  .h-pill-light:hover { background: #fff; }
+
+  /* Single clean Mobbin footer row */
+  .site-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 2px;
+  }
+
+  .site-id {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .site-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .site-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .site-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .site-name:hover { opacity: 0.72; }
+
+  .site-domain {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.16s ease;
+  }
+
+  .site-domain:hover { color: var(--ink); }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 64px 20px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  /* Mobbin Detail Canvas Modal */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(30, 34, 38, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .backdrop.is-open { display: flex; }
+
+  .sheet {
+    width: 100%;
+    max-width: 960px;
+    max-height: calc(100svh - 48px);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 28px 72px rgba(18, 20, 22, 0.26);
+  }
+
+  .sheet-head {
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sheet-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .sheet-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sheet-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sheet-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+
+  .sheet-url {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    transition: color 0.15s ease;
+  }
+
+  .sheet-url:hover { color: var(--ink); }
+
+  .sheet-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .sheet-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 4px;
+  }
+
+  .sheet-close:hover { background: var(--surface); color: var(--ink); }
+
+  .sheet-body {
+    overflow-y: auto;
+    padding: 24px;
+    display: block;
+  }
+
+  .sheet-body > * + * {
+    margin-top: 20px;
+  }
+
+  .sheet-canvas {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+  }
+
+  .sheet-canvas img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    z-index: 1;
+  }
+
+  .spec-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .swatches {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .swatch-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px 4px 5px;
+    border-radius: 999px;
+    background: var(--card);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .swatch-btn:hover { background: var(--surface); color: var(--ink); }
+
+  .swatch-circle {
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(46, 51, 56, 0.16);
+  }
+
+  .spec-note {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .sections-box {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .sec-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .sec-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .sec-tab {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    color: var(--ink-muted);
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .sec-tab:hover { color: var(--ink); }
+
+  .sec-tab.is-active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .sec-copy-btn {
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .sec-copy-btn:hover { opacity: 0.88; }
+
+  .sec-prompt {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+  }
+
+  /* Minimal MCP Sheet Modal */
+  .mcp-dialog {
+    width: 100%;
+    max-width: 490px;
+    background: var(--bg);
+    border-radius: 14px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 24px 64px rgba(18, 20, 22, 0.32);
+  }
+
+  .mcp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .mcp-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .mcp-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mcp-code-wrap {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 12px 13px;
+  }
+
+  .mcp-pre {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .mcp-copy {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .mcp-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+
+  .mcp-foot-links {
+    display: flex;
+    gap: 14px;
+  }
+
+  .mcp-foot-links a:hover,
+  .mcp-foot-links button:hover { color: var(--ink); }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 8px);
+    z-index: 80;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--bg);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .mobile-mark {
+    display: none;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (max-width: 1220px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 960px) {
+    .bg-canvas {
+      display: none;
+    }
+
+    .right-pane {
+      margin-left: 0;
+      width: 100%;
+    }
+
+    .topbar {
+      padding: 0 20px;
+    }
+
+    .pane-inner {
+      padding: 0 20px 48px;
+    }
+
+    .mobile-mark {
+      display: block;
+      width: min(56vw, 220px);
+      height: auto;
+      margin-top: 56px;
+    }
+  }
+
+  @media (max-width: 660px) {
+    .nav-links { gap: 14px; font-size: 13px; }
+    .top-search { display: none; }
+    .btn-dark-pill { font-size: 12px; padding: 6px 12px; }
+    .hero { padding: 18px 0 18px; }
+    .grid { grid-template-columns: 1fr; gap: 22px; }
+    .backdrop { padding: 12px; }
+    .sheet-head { padding: 14px 16px; }
+    .sheet-body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Static fixed temir mark anchored bottom-left -->
+<div class="bg-canvas" aria-hidden="true">
+  <img src="/temir-mark.svg" alt="" class="temir-mark" width="2257" height="666" />
+</div>
+
+<!-- Scrollable Sites Library on the right -->
+<div class="right-pane">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-links" aria-label="primary">
+        <a href="/" class="nav-link">← home</a>
+        <a href="/launch" class="nav-link">launch</a>
+        <a href="/sites" class="nav-link is-active">sites</a>
+        <a href="/essays" class="nav-link">essays</a>
+      </nav>
+      <div class="nav-right">
+        <input type="search" id="searchInput" class="top-search" placeholder="search sites..." aria-label="Search websites">
+        <button type="button" class="btn-dark-pill" id="openMcpBtn">connect mcp</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pane-inner">
+    <section class="hero fade d1">
+      <h1 class="hero-title">sites</h1>
+      <p class="hero-sub">curated websites &amp; landings, ready for your agent.</p>
+    </section>
+
+    <section class="tabs-bar fade d2" aria-label="filter">
+      <div class="tabs-scroll" id="catTabs" role="tablist">
+        <button type="button" class="cat-tab is-active" data-filter="all" role="tab" aria-selected="true">all</button>
+        <button type="button" class="cat-tab" data-filter="theme:light" role="tab" aria-selected="false">light</button>
+        <button type="button" class="cat-tab" data-filter="theme:dark" role="tab" aria-selected="false">dark</button>
+        <button type="button" class="cat-tab" data-filter="style:swiss-grid" role="tab" aria-selected="false">swiss grid</button>
+        <button type="button" class="cat-tab" data-filter="style:editorial" role="tab" aria-selected="false">editorial</button>
+        <button type="button" class="cat-tab" data-filter="style:tactile" role="tab" aria-selected="false">tactile</button>
+        <button type="button" class="cat-tab" data-filter="style:cinema" role="tab" aria-selected="false">cinema</button>
+        <button type="button" class="cat-tab" data-filter="style:brutalist-os" role="tab" aria-selected="false">brutalist</button>
+      </div>
+      <span class="tabs-count" id="countMeta">20 sites</span>
+    </section>
+
+    <section class="grid fade d3" id="sitesGrid" aria-live="polite"></section>
+    <img src="/temir-mark.svg" alt="" class="mobile-mark" width="2257" height="666" aria-hidden="true" />
+  </main>
+</div>
+
+<!-- Mobbin Detail Sheet -->
+<div class="backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-brand">
+        <span class="sheet-mark" id="sheetMark"></span>
+        <span class="sheet-name" id="sheetName"></span>
+        <a href="#" target="_blank" rel="noopener" class="sheet-url" id="sheetUrl"></a>
+      </div>
+      <div class="sheet-actions">
+        <button type="button" class="btn-dark-pill" id="sheetCopyBtn">copy spec</button>
+        <button type="button" class="btn-soft-pill" id="sheetCssBtn">css</button>
+        <button type="button" class="btn-soft-pill" id="sheetMcpBtn">mcp</button>
+        <button type="button" class="sheet-close" id="sheetCloseBtn" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<!-- Minimal Connect MCP Modal -->
+<div class="backdrop" id="mcpBackdrop" role="dialog" aria-modal="true" aria-label="Connect MCP">
+  <div class="mcp-dialog">
+    <div class="mcp-head">
+      <span class="mcp-title">connect temr-sites</span>
+      <button type="button" class="sheet-close" id="mcpCloseBtn" aria-label="Close">×</button>
+    </div>
+    <div class="mcp-tabs" id="mcpTabs">
+      <button type="button" class="sec-tab is-active" data-mcp="cli">cli</button>
+      <button type="button" class="sec-tab" data-mcp="json">mcp.json</button>
+      <button type="button" class="sec-tab" data-mcp="skill">skill</button>
+    </div>
+    <div class="mcp-code-wrap">
+      <pre class="mcp-pre" id="mcpPre"></pre>
+      <button type="button" class="mcp-copy" id="mcpCopyBtn">copy</button>
+    </div>
+    <div class="mcp-foot">
+      <span>temr.dev/sites/mcp</span>
+      <div class="mcp-foot-links">
+        <button type="button" id="copySkillRaw">copy skill.md</button>
+        <a href="/sites/skill.md" target="_blank" rel="noopener">skill.md ↗</a>
+        <a href="/mcp" target="_blank" rel="noopener">all mcp ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="/sound-fx.js"></script>
+<script>
+(() => {
+  const MCP_SNIPPETS = {
+    cli: 'claude mcp add --transport http temr-sites https://temr.dev/sites/mcp',
+    json: JSON.stringify(
+      { mcpServers: { 'temr-sites': { url: 'https://temr.dev/sites/mcp' } } },
+      null,
+      2
+    ),
+    skill: 'mkdir -p .agents/skills/temr-sites && curl -sL https://temr.dev/sites/skill.md -o .agents/skills/temr-sites/SKILL.md',
+  };
+
+  let allSites = [];
+  let activeFilter = 'all';
+  let searchQuery = '';
+  let activeMcpTab = 'cli';
+  let currentSite = null;
+  let toastTimer = null;
+
+  const sitesGrid = document.getElementById('sitesGrid');
+  const countMeta = document.getElementById('countMeta');
+  const searchInput = document.getElementById('searchInput');
+  const sheetBackdrop = document.getElementById('sheetBackdrop');
+  const sheetMark = document.getElementById('sheetMark');
+  const sheetName = document.getElementById('sheetName');
+  const sheetUrl = document.getElementById('sheetUrl');
+  const sheetBody = document.getElementById('sheetBody');
+  const mcpBackdrop = document.getElementById('mcpBackdrop');
+  const mcpPre = document.getElementById('mcpPre');
+  const toastEl = document.getElementById('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-visible'), 1800);
+  }
+
+  async function copyText(text, msg = 'copied') {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    showToast(msg);
+  }
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function roleHex(s, role, fallback) {
+    const c = (s.palette || []).find((x) => x.role === role);
+    return c ? c.hex : fallback;
+  }
+
+  function paletteCss(s) {
+    return `:root {\n${(s.palette || []).map((c) => `  --${c.role}: ${c.hex};`).join('\n')}\n}`;
+  }
+
+  function formatSpec(s) {
+    const secs = (s.sections || [])
+      .map((sec, i) => `${i + 1}. ${sec.name}: ${sec.prompt}`)
+      .join('\n');
+    return [
+      `# ${s.name} (${s.domain})`,
+      `Theme: ${s.theme} · Style: ${s.style}`,
+      '',
+      paletteCss(s),
+      '',
+      `Display: ${s.typography.display}`,
+      `Body: ${s.typography.body}`,
+      `Mono: ${s.typography.mono}`,
+      `Grid: ${s.grid}`,
+      `Motion: ${s.signatureMotion}`,
+      '',
+      secs,
+      '',
+      `Prompt: ${s.agentPrompt}`,
+    ].join('\n');
+  }
+
+  function getFiltered() {
+    const q = searchQuery.trim().toLowerCase();
+    return allSites.filter((s) => {
+      if (activeFilter.startsWith('theme:')) {
+        if (s.theme !== activeFilter.slice(6)) return false;
+      } else if (activeFilter.startsWith('style:')) {
+        if (s.style !== activeFilter.slice(6)) return false;
+      }
+      if (!q) return true;
+      const hay = `${s.name} ${s.domain} ${s.theme} ${s.style} ${s.category} ${(s.tags || []).join(' ')} ${s.typography?.display}`.toLowerCase();
+      return q.split(/\s+/).every((t) => hay.includes(t));
+    });
+  }
+
+  function renderGrid() {
+    const list = getFiltered();
+    countMeta.textContent = `${list.length} ${list.length === 1 ? 'site' : 'sites'}`;
+
+    if (list.length === 0) {
+      sitesGrid.innerHTML = '<div class="empty">no matching sites</div>';
+      return;
+    }
+
+    sitesGrid.innerHTML = list
+      .map((s, idx) => {
+        const bg = roleHex(s, 'bg', '#16181a');
+        const ink = roleHex(s, 'ink', '#efeeee');
+        const acc = roleHex(s, 'accent', '#873033');
+        return `
+          <article class="site-item">
+            <div class="screen-frame" data-open="${esc(s.id)}" role="button" tabindex="0" aria-label="Inspect ${esc(s.name)}">
+              <div class="screen-fallback" style="background:${esc(bg)};color:${esc(ink)};">${esc(s.name)}</div>
+              <img class="screen-img" src="${esc(s.preview)}" alt="${esc(s.name)}" loading="eager" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+              <div class="hover-actions">
+                <button type="button" class="h-pill-dark" data-copy="${esc(s.id)}">copy</button>
+                <button type="button" class="h-pill-light" data-mcp="${esc(s.id)}">mcp</button>
+              </div>
+            </div>
+            <div class="site-row">
+              <div class="site-id">
+                <span class="site-mark"><img src="${esc(s.logo || `/sites/logos/${s.id}.png`)}" alt="" width="22" height="22" loading="eager" decoding="async" /></span>
+                <button type="button" class="site-name" data-open="${esc(s.id)}">${esc(s.name)}</button>
+              </div>
+              <a href="${esc(s.url)}" target="_blank" rel="noopener" class="site-domain">${esc(s.domain)}</a>
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+  }
+
+  function openSheet(id, pushUrl = true) {
+    const s = allSites.find((item) => item.id === id);
+    if (!s) return;
+    currentSite = s;
+
+    const bg = roleHex(s, 'bg', '#16181a');
+    const ink = roleHex(s, 'ink', '#efeeee');
+
+    sheetMark.innerHTML = `<img src="${esc(s.logo || `/sites/logos/${s.id}.png`)}" alt="" width="30" height="30" />`;
+    sheetName.textContent = s.name;
+    sheetUrl.textContent = `${s.domain} ↗`;
+    sheetUrl.href = s.url;
+
+    const swatchesHtml = (s.palette || [])
+      .map(
+        (c) => `
+          <button type="button" class="swatch-btn" data-hex="${esc(c.hex)}">
+            <span class="swatch-circle" style="background:${esc(c.hex)}"></span>
+            <span>${esc(c.hex)}</span>
+          </button>
+        `
+      )
+      .join('');
+
+    const sections = s.sections || [];
+    let activeSecIdx = 0;
+
+    const secTabsHtml = sections
+      .map(
+        (sec, i) => `<button type="button" class="sec-tab${i === 0 ? ' is-active' : ''}" data-sec-idx="${i}">${esc(sec.name)}</button>`
+      )
+      .join('');
+
+    sheetBody.innerHTML = `
+      <div class="sheet-canvas" style="background:${esc(bg)};color:${esc(ink)};">
+        <div class="screen-fallback" style="background:${esc(bg)};color:${esc(ink)};">${esc(s.name)}</div>
+        <img src="${esc(s.preview)}" alt="${esc(s.name)}" referrerpolicy="no-referrer" onerror="this.style.display='none'" />
+      </div>
+
+      <div class="spec-strip">
+        <div class="swatches">${swatchesHtml}</div>
+        <span class="spec-note">${esc(s.typography.display.split('(')[0].trim())} · ${esc(s.theme)}</span>
+      </div>
+
+      <div class="sections-box">
+        <div class="sec-bar">
+          <div class="sec-tabs" id="sheetSecTabs">${secTabsHtml}</div>
+          <button type="button" class="sec-copy-btn" id="sheetCopySecBtn">copy section</button>
+        </div>
+        <p class="sec-prompt" id="sheetSecPrompt">${esc(sections[0] ? sections[0].prompt : s.agentPrompt)}</p>
+      </div>
+    `;
+
+    sheetBody.querySelectorAll('[data-hex]').forEach((btn) => {
+      btn.addEventListener('click', () => copyText(btn.dataset.hex, `copied ${btn.dataset.hex}`));
+    });
+
+    const secTabsEl = document.getElementById('sheetSecTabs');
+    const secPromptEl = document.getElementById('sheetSecPrompt');
+    const secCopyBtn = document.getElementById('sheetCopySecBtn');
+
+    secTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sec-idx]');
+      if (!btn) return;
+      activeSecIdx = Number(btn.dataset.secIdx);
+      secTabsEl.querySelectorAll('.sec-tab').forEach((el) => el.classList.toggle('is-active', el === btn));
+      secPromptEl.textContent = sections[activeSecIdx].prompt;
+    });
+
+    secCopyBtn.addEventListener('click', () => {
+      const sec = sections[activeSecIdx];
+      if (!sec) return;
+      const text = `${paletteCss(s)}\n\n# ${s.name} / ${sec.name}\n${sec.prompt}`;
+      copyText(text, `copied ${sec.name}`);
+    });
+
+    sheetBackdrop.classList.add('is-open');
+    document.body.classList.add('modal-open');
+
+    if (pushUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('s', s.id);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function closeSheet() {
+    sheetBackdrop.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    sheetBody.innerHTML = '';
+    currentSite = null;
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('s')) {
+      url.searchParams.delete('s');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function setMcpTab(tab) {
+    activeMcpTab = tab;
+    mcpPre.textContent = MCP_SNIPPETS[tab];
+    document.querySelectorAll('#mcpTabs .sec-tab').forEach((el) => {
+      el.classList.toggle('is-active', el.dataset.mcp === tab);
+    });
+  }
+
+  function openMcp() {
+    setMcpTab(activeMcpTab);
+    mcpBackdrop.classList.add('is-open');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeMcp() {
+    mcpBackdrop.classList.remove('is-open');
+    if (!sheetBackdrop.classList.contains('is-open')) {
+      document.body.classList.remove('modal-open');
+    }
+  }
+
+  sitesGrid.addEventListener('click', (e) => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) {
+      e.stopPropagation();
+      const s = allSites.find((i) => i.id === copyBtn.dataset.copy);
+      if (s) copyText(formatSpec(s), `copied ${s.name} spec`);
+      return;
+    }
+    const mcpBtn = e.target.closest('[data-mcp]');
+    if (mcpBtn) {
+      e.stopPropagation();
+      const s = allSites.find((i) => i.id === mcpBtn.dataset.mcp);
+      if (s) {
+        copyText(
+          `Use temr-sites MCP (https://temr.dev/sites/mcp) -> get_site_spec({ "id": "${s.id}" })`,
+          `copied ${s.name} mcp`
+        );
+      }
+      return;
+    }
+    const openEl = e.target.closest('[data-open]');
+    if (openEl) openSheet(openEl.dataset.open);
+  });
+
+  sitesGrid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const openEl = e.target.closest('[data-open]');
+    if (openEl && e.target === openEl) {
+      e.preventDefault();
+      openSheet(openEl.dataset.open);
+    }
+  });
+
+  document.getElementById('catTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('.cat-tab');
+    if (!btn) return;
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('#catTabs .cat-tab').forEach((el) => {
+      const on = el === btn;
+      el.classList.toggle('is-active', on);
+      el.setAttribute('aria-selected', String(on));
+    });
+    renderGrid();
+  });
+
+  searchInput.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    renderGrid();
+  });
+
+  document.getElementById('sheetCopyBtn').addEventListener('click', () => {
+    if (currentSite) copyText(formatSpec(currentSite), `copied ${currentSite.name} spec`);
+  });
+
+  document.getElementById('sheetCssBtn').addEventListener('click', () => {
+    if (currentSite) copyText(paletteCss(currentSite), 'copied css :root');
+  });
+
+  document.getElementById('sheetMcpBtn').addEventListener('click', () => {
+    if (currentSite) {
+      copyText(
+        `Use temr-sites MCP (https://temr.dev/sites/mcp) -> get_site_spec({ "id": "${currentSite.id}" })`,
+        'copied mcp call'
+      );
+    }
+  });
+
+  document.getElementById('sheetCloseBtn').addEventListener('click', closeSheet);
+  sheetBackdrop.addEventListener('click', (e) => {
+    if (e.target === sheetBackdrop) closeSheet();
+  });
+
+  document.getElementById('openMcpBtn').addEventListener('click', openMcp);
+  document.getElementById('mcpCloseBtn').addEventListener('click', closeMcp);
+  mcpBackdrop.addEventListener('click', (e) => {
+    if (e.target === mcpBackdrop) closeMcp();
+  });
+
+  document.getElementById('mcpTabs').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-mcp]');
+    if (btn) setMcpTab(btn.dataset.mcp);
+  });
+
+  document.getElementById('mcpCopyBtn').addEventListener('click', () => {
+    copyText(MCP_SNIPPETS[activeMcpTab], 'copied');
+  });
+
+  document.getElementById('copySkillRaw').addEventListener('click', async () => {
+    try {
+      const md = await (await fetch('/sites/skill.md')).text();
+      copyText(md, 'copied skill.md');
+    } catch {
+      showToast('failed');
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (mcpBackdrop.classList.contains('is-open')) closeMcp();
+      else if (sheetBackdrop.classList.contains('is-open')) closeSheet();
+      return;
+    }
+    if (e.key === '/' && document.activeElement !== searchInput && !document.body.classList.contains('modal-open')) {
+      e.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  fetch('/data/sites.json')
+    .then((r) => r.json())
+    .then((data) => {
+      allSites = data.sites || [];
+      renderGrid();
+      const initialId = new URLSearchParams(window.location.search).get('s');
+      if (initialId) openSheet(initialId, false);
+    })
+    .catch(() => {
+      sitesGrid.innerHTML = '<div class="empty">failed to load library</div>';
+    });
+})();
+</script>
+</body>
+</html>
