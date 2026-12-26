@@ -1,14 +1,11 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "functions": {
-    "api/mcp.mjs": {
-      "includeFiles": "{data/*.json,launch/skill.md,sites/skill.md}"
+  "redirects": [
+    {
+      "source": "/sites",
+      "destination": "/products",
+      "permanent": true
     }
-  },
-  "rewrites": [
-    { "source": "/mcp", "destination": "/api/mcp" },
-    { "source": "/launch/mcp", "destination": "/api/mcp?scope=launch" },
-    { "source": "/sites/mcp", "destination": "/api/mcp?scope=sites" }
   ]
 }

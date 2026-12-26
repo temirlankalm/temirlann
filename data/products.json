@@ -1,0 +1,134 @@
+{
+  "products": [
+    {
+      "id": "geko",
+      "name": "geko",
+      "domain": "geko.sh",
+      "url": "https://geko.sh",
+      "type": "site",
+      "logo": "/products/assets/geko-icon.png",
+      "preview": "/products/assets/geko.png",
+      "full": "/products/assets/geko-full.webp",
+      "summary": "voice ai for 7000+ underserved languages — dedicated tts & stt models trained on recorded native speech.",
+      "screens": [
+        {
+          "label": "landing",
+          "src": "/products/assets/geko-full.webp",
+          "scrollable": true
+        }
+      ]
+    },
+    {
+      "id": "geko-console",
+      "name": "geko console",
+      "domain": "app.geko.sh",
+      "url": "https://app.geko.sh",
+      "type": "platform",
+      "logo": "/products/assets/geko-icon.png",
+      "preview": "/products/assets/geko-app.png",
+      "summary": "developer platform for geko — api keys, usage, billing, and tokay text-to-speech.",
+      "screens": [
+        {
+          "label": "overview",
+          "src": "/products/assets/geko-app.png"
+        }
+      ]
+    },
+    {
+      "id": "tolkyn",
+      "name": "tolkyn",
+      "domain": "tolkyn-landing.vercel.app",
+      "url": "https://tolkyn-landing.vercel.app",
+      "type": "site",
+      "logo": "/products/assets/tolkyn-icon.png",
+      "preview": "/products/assets/tolkyn.png",
+      "full": "/products/assets/tolkyn-full.webp",
+      "summary": "bot-free ai meeting notes, action items, and memory built for underserved languages on macos.",
+      "screens": [
+        {
+          "label": "landing",
+          "src": "/products/assets/tolkyn-full.webp",
+          "scrollable": true
+        }
+      ]
+    },
+    {
+      "id": "econforces",
+      "name": "econforces",
+      "domain": "econforces.com",
+      "url": "https://econforces.com",
+      "type": "platform",
+      "logo": "/products/assets/econforces-icon.png",
+      "preview": "/products/assets/econforces.png",
+      "full": "/products/assets/econforces-full.webp",
+      "summary": "open-source competitive economics practice, olympiad problem archive, and rated contests for students.",
+      "screens": [
+        {
+          "label": "platform",
+          "src": "/products/assets/econforces-full.webp",
+          "scrollable": true
+        }
+      ]
+    },
+    {
+      "id": "harriot",
+      "name": "harriot",
+      "domain": "harriot.vercel.app",
+      "url": "https://harriot.vercel.app",
+      "type": "site",
+      "logo": "/products/assets/harriot-icon.png",
+      "preview": "/products/assets/harriot.png",
+      "full": "/products/assets/harriot-full.webp",
+      "summary": "physics data for training reasoning models — problems, experiments, and simulations with checkable answers.",
+      "screens": [
+        {
+          "label": "landing",
+          "src": "/products/assets/harriot-full.webp",
+          "scrollable": true
+        }
+      ]
+    },
+    {
+      "id": "agi-hackathon",
+      "name": "agi hackathon",
+      "domain": "agi.geko.sh",
+      "url": "https://agi.geko.sh",
+      "type": "site",
+      "logo": "/products/assets/agi-geko-icon.png",
+      "preview": "/products/assets/agi-geko.png",
+      "summary": "physical, voice & personal ai hackathon at nazarbayev university, astana.",
+      "screens": [
+        {
+          "label": "landing",
+          "src": "/products/assets/agi-geko.png"
+        }
+      ]
+    },
+    {
+      "id": "tic3",
+      "name": "tic³",
+      "domain": "ttt.temr.dev",
+      "url": "https://ttt.temr.dev",
+      "type": "platform",
+      "logo": "/products/assets/ttt-icon.png",
+      "preview": "/products/assets/ttt.png",
+      "summary": "minimalist ultimate tic-tac-toe online — play against qnet ai, challenge friends by room code, or solve daily puzzles.",
+      "screens": [
+        {
+          "label": "board",
+          "src": "/products/assets/ttt.png"
+        }
+      ]
+    },
+    {
+      "id": "suri",
+      "name": "suri",
+      "domain": "suri-regular.ttf",
+      "download": "/products/assets/suri-regular.ttf",
+      "fontFamily": "Suri",
+      "logo": "/products/assets/suri-icon.png",
+      "preview": "/products/assets/suri.png",
+      "summary": "custom handwritten display typeface — used across temr.dev and personal projects."
+    }
+  ]
+}

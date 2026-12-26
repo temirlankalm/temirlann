@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>products — temirlan kalmukhan</title>
+<meta name="description" content="Sites and platforms built by Temirlan Kalmukhan.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="products — temirlan kalmukhan">
+<meta property="og:description" content="Sites and platforms built by Temirlan Kalmukhan.">
+<meta property="og:url" content="https://temr.dev/products">
+<meta property="og:image" content="https://temr.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/jpeg" href="/reinhard.jpg">
+<style>
+  @font-face {
+    font-family: "Agisuraya";
+    src: url("/Agisuraya-Regular.woff") format("woff"),
+         url("/Agisuraya-Regular.ttf") format("truetype");
+    font-weight: 400 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Suri";
+    src: url("/products/assets/suri-regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    --bg: #efeeee;
+    --surface: #e6e4e3;
+    --surface-hover: #dedcd9;
+    --card: #f6f5f4;
+    --ink: #2e3338;
+    --ink-soft: #4e545a;
+    --ink-muted: #7c828a;
+    --line: rgba(78, 84, 90, 0.14);
+    --line-strong: rgba(78, 84, 90, 0.28);
+    --accent: #873033;
+    --rail-w: clamp(260px, 29vw, 430px);
+
+    --font-hand: "Agisuraya", Georgia, serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100svh;
+    overflow-x: hidden;
+  }
+
+  body.modal-open { overflow: hidden; }
+
+  ::selection {
+    background: rgba(78, 84, 90, 0.2);
+    color: var(--ink);
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid rgba(46, 51, 56, 0.45);
+    outline-offset: 2px;
+  }
+
+  /* Static Fixed Left Stone Canvas + temir Mark */
+  .bg-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100svh;
+    background-color: var(--bg);
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    z-index: 0;
+  }
+
+  .temir-mark {
+    position: absolute;
+    left: clamp(20px, 2.4vw, 44px);
+    bottom: clamp(24px, 6.8vh, 80px);
+    width: clamp(200px, 23.5vw, 355px);
+    max-width: calc(var(--rail-w) - 44px);
+    aspect-ratio: 2257.31 / 666.06;
+    height: auto;
+    display: block;
+  }
+
+  /* Right Scrollable Pane */
+  .right-pane {
+    position: relative;
+    z-index: 1;
+    margin-left: var(--rail-w);
+    width: calc(100% - var(--rail-w));
+    min-height: 100svh;
+  }
+
+  .fade {
+    opacity: 0;
+    transform: translateY(8px);
+    animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  .fade.d1 { animation-delay: 0.03s; }
+  .fade.d2 { animation-delay: 0.08s; }
+  .fade.d3 { animation-delay: 0.13s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade,
+    .sheet,
+    .btn-visit:hover .sketch-trace { animation: none !important; opacity: 1 !important; transform: none !important; }
+  }
+
+  /* Minimal Translucent Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(239, 238, 238, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 0 clamp(24px, 4vw, 56px);
+  }
+
+  .topbar-inner {
+    max-width: 1020px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .nav-link {
+    transition: color 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--ink);
+  }
+
+  /* Main Container */
+  .pane-inner {
+    max-width: 1020px;
+    padding: 0 clamp(24px, 4vw, 56px) 100px;
+  }
+
+  /* Minimal Header */
+  .hero {
+    padding: 26px 0 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: var(--font-hand);
+    font-size: clamp(40px, 4.2vw, 52px);
+    font-weight: 400;
+    line-height: 1.06;
+    letter-spacing: 0.015em;
+    color: var(--ink);
+    text-transform: lowercase;
+  }
+
+  .hero-sub {
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+
+  /* 2-Column 16:10 Showcase Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px 24px;
+  }
+
+  .product-card {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .screen-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    cursor: pointer;
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.15s ease-out, box-shadow 0.15s ease-out;
+  }
+
+  .product-card:hover .screen-frame {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: 0 8px 24px rgba(46, 51, 56, 0.06);
+  }
+
+  .product-card:active .screen-frame {
+    transform: translateY(0) scale(0.988);
+    transition-duration: 0.1s;
+  }
+
+  .screen-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .screen-img.is-tall {
+    inset: auto;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0s;
+  }
+
+  .product-card:hover .screen-frame:not(.can-pan) .screen-img:not(.is-tall) {
+    transform: scale(1.015);
+  }
+
+  .product-card:hover .screen-frame.can-pan .screen-img.is-tall {
+    transform: translate3d(0, var(--pan-y, 0px), 0);
+    transition: transform var(--pan-dur, 5s) cubic-bezier(0.28, 0.06, 0.28, 1) 0.12s;
+  }
+
+  .screen-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .product-card:hover .screen-frame.can-pan .screen-img.is-tall {
+      transform: translate3d(0, 0, 0);
+      transition: none;
+    }
+  }
+
+  /* Single Clean Footer Row */
+  .product-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 2px;
+  }
+
+  .product-id {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .product-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .product-name {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .product-name:hover { opacity: 0.72; }
+
+  .product-domain {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color 0.16s ease;
+  }
+
+  .product-domain:hover { color: var(--ink); }
+
+  .empty {
+    grid-column: 1 / -1;
+    padding: 64px 20px;
+    text-align: center;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+
+  /* Preview Detail Sheet */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(30, 34, 38, 0.5);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .backdrop.is-open { display: flex; }
+
+  .sheet {
+    width: 100%;
+    max-width: 960px;
+    max-height: calc(100svh - 48px);
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 64px rgba(18, 20, 22, 0.22);
+    animation: sheetIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes sheetIn {
+    from { opacity: 0; transform: translateY(6px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .sheet-head {
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    background: var(--card);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .sheet-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+  }
+
+  .sheet-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sheet-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .sheet-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.015em;
+  }
+
+  .sheet-domain {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  .sheet-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  /* Hand-drawn ink button with Paper.design tactile motion */
+  .btn-visit {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 17px 8px;
+    font-family: var(--font-hand);
+    font-size: 17px;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), color 0.16s ease-out;
+  }
+
+  .btn-visit::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 3px;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(46, 51, 56, 0.96) 0%, #2e3338 72%);
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.14), inset 0 -1px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    transform: scale(0.96);
+    z-index: -1;
+    transition: opacity 0.16s ease-out, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-visit .sketch-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .btn-visit .sketch-base {
+    fill: var(--bg);
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: fill 0.16s ease-out, stroke 0.16s ease-out;
+  }
+
+  .btn-visit .sketch-trace {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 1.35;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    opacity: 0.6;
+    transition: stroke-dashoffset 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease-out;
+  }
+
+  .btn-visit .btn-label,
+  .btn-visit .btn-arrow {
+    position: relative;
+    z-index: 1;
+  }
+
+  .btn-visit .btn-arrow {
+    width: 13px;
+    height: 13px;
+    display: block;
+    flex-shrink: 0;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .btn-visit:hover {
+    color: var(--bg);
+    transform: translateY(-1px);
+  }
+
+  .btn-visit:hover::before {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .btn-visit:hover .sketch-base {
+    fill: transparent;
+    stroke: var(--ink);
+  }
+
+  .btn-visit:hover .sketch-trace {
+    stroke-dashoffset: 0;
+    opacity: 0.9;
+    animation: sketchBoil 0.55s steps(2, end) infinite;
+  }
+
+  .btn-visit[data-kind="visit"]:hover .btn-arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .btn-visit[data-kind="download"]:hover .btn-arrow {
+    transform: translateY(2px);
+  }
+
+  .btn-visit:active {
+    transform: translateY(1px) scale(0.965);
+    transition-duration: 0.09s;
+  }
+
+  @keyframes sketchBoil {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(0.4px, -0.35px) rotate(-0.35deg); }
+    100% { transform: translate(-0.3px, 0.3px) rotate(0.25deg); }
+  }
+
+  .sheet-close {
+    position: relative;
+    width: 34px;
+    height: 34px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink-muted);
+    border: 1px solid transparent;
+    transition: background 0.14s ease-out, border-color 0.14s ease-out, color 0.14s ease-out, transform 0.1s ease-out;
+  }
+
+  .sheet-close:hover {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .sheet-close:active {
+    transform: scale(0.94);
+  }
+
+  .sheet-body {
+    overflow-y: auto;
+    padding: 22px;
+  }
+
+  .sheet-body > * + * {
+    margin-top: 16px;
+  }
+
+  .sheet-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+
+  .sheet-stage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .sheet-stage.is-scrollable {
+    aspect-ratio: auto;
+    height: min(64svh, 560px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(78, 84, 90, 0.24) transparent;
+  }
+
+  .sheet-stage.is-scrollable::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .sheet-stage.is-scrollable::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .sheet-stage.is-scrollable::-webkit-scrollbar-thumb {
+    background: rgba(78, 84, 90, 0.24);
+    border-radius: 3px;
+  }
+
+  .sheet-stage.is-scrollable::-webkit-scrollbar-thumb:hover {
+    background: rgba(78, 84, 90, 0.42);
+  }
+
+  .sheet-stage.is-scrollable img.stage-page {
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+    display: block;
+  }
+
+  .sheet-stage video.stage-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #111;
+  }
+
+  .sheet-screens {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .screen-tab {
+    font-size: 12.5px;
+    padding: 5px 11px;
+    border-radius: 3px;
+    color: var(--ink-muted);
+    background: transparent;
+    border: 1px solid transparent;
+    transition: color 0.14s ease-out, background 0.14s ease-out, border-color 0.14s ease-out, transform 0.1s ease-out;
+  }
+
+  .screen-tab:hover { color: var(--ink); }
+  .screen-tab.is-active { color: var(--ink); background: var(--surface); border-color: var(--line); }
+  .screen-tab:active { transform: scale(0.97); }
+
+  .sheet-summary {
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-soft);
+    max-width: 680px;
+  }
+
+  /* Live Type Tester for Custom Fonts */
+  .type-tester {
+    width: 100%;
+    border-radius: 4px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    padding: 24px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .type-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .type-size-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+  }
+
+  .type-size-ctrl input[type="range"] {
+    width: 110px;
+    accent-color: var(--ink);
+    cursor: pointer;
+  }
+
+  .type-input {
+    width: 100%;
+    min-height: 156px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Suri", Georgia, serif;
+    font-size: 48px;
+    line-height: 1.24;
+    resize: none;
+    overflow: hidden;
+    outline: none;
+  }
+
+  .type-glyphs {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: "Suri", Georgia, serif;
+    font-size: 24px;
+    line-height: 1.55;
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+    word-break: break-word;
+  }
+
+  .mobile-mark {
+    display: none;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  @media (max-width: 960px) {
+    .bg-canvas { display: none; }
+    .right-pane { margin-left: 0; width: 100%; }
+    .topbar { padding: 0 20px; }
+    .pane-inner { padding: 0 20px 48px; }
+    .mobile-mark {
+      display: block;
+      width: min(56vw, 220px);
+      height: auto;
+      margin-top: 56px;
+    }
+  }
+
+  @media (max-width: 660px) {
+    .nav-links { gap: 14px; font-size: 13px; }
+    .hero { padding: 18px 0 18px; }
+    .grid { grid-template-columns: 1fr; gap: 24px; }
+    .backdrop { padding: 12px; }
+    .sheet-head { padding: 14px 16px; }
+    .sheet-body { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Static fixed temir mark anchored bottom-left -->
+<div class="bg-canvas" aria-hidden="true">
+  <img src="/temir-mark.svg" alt="" class="temir-mark" width="2257" height="666" />
+</div>
+
+<!-- Scrollable Products Showcase on the right -->
+<div class="right-pane">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <nav class="nav-links" aria-label="primary">
+        <a href="/" class="nav-link">← home</a>
+        <a href="/products" class="nav-link is-active">products</a>
+        <a href="/launch" class="nav-link">launch</a>
+        <a href="/essays" class="nav-link">essays</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pane-inner">
+    <section class="hero fade d1">
+      <h1 class="hero-title">products</h1>
+      <p class="hero-sub">sites, platforms &amp; type i've made.</p>
+    </section>
+
+    <section class="grid fade d2" id="productsGrid" aria-live="polite"></section>
+    <img src="/temir-mark.svg" alt="" class="mobile-mark" width="2257" height="666" aria-hidden="true" />
+  </main>
+</div>
+
+<!-- Preview Detail Sheet -->
+<div class="backdrop" id="sheetBackdrop" role="dialog" aria-modal="true" aria-labelledby="sheetName">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="sheet-brand">
+        <span class="sheet-mark" id="sheetMark"></span>
+        <span class="sheet-name" id="sheetName"></span>
+        <span class="sheet-domain" id="sheetDomain"></span>
+      </div>
+      <div class="sheet-actions">
+        <a href="#" target="_blank" rel="noopener" class="btn-visit" id="sheetVisit" data-kind="visit">
+          <svg class="sketch-box" viewBox="0 0 140 42" preserveAspectRatio="none" aria-hidden="true">
+            <path class="sketch-base" vector-effect="non-scaling-stroke" d="M 4.5 3.6 C 36 2.1, 106 2.5, 135.4 3.8 C 137.1 13, 137.4 29, 135.6 38.2 C 102 39.8, 36 39.2, 4.4 38.4 C 2.8 29, 3.1 13.5, 4.5 3.6 Z" />
+            <path class="sketch-trace" vector-effect="non-scaling-stroke" d="M 2.4 5.2 C 34 1.2, 108 1.5, 137.4 2.4 C 138.8 14, 138.4 30, 137.1 39.6 C 104 41.1, 34 40.6, 2.6 39.4 C 1.4 28.5, 1.6 15, 2.4 5.2 Z" />
+          </svg>
+          <span class="btn-label" id="sheetVisitLabel">visit</span>
+          <svg class="btn-arrow" id="sheetVisitArrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.2 11.8 C 7 9.2, 9.5 6.8, 12 4.2" />
+            <path d="M6.4 4.1 C 8.6 3.9, 10.4 4, 12.1 4.2 C 11.9 6.1, 11.8 7.9, 11.9 9.7" />
+          </svg>
+        </a>
+        <button type="button" class="sheet-close" id="sheetCloseBtn" aria-label="Close">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <path d="M3.6 3.8 C 6.8 6.8, 9.4 9.5, 12.4 12.2" />
+            <path d="M12.3 3.7 C 9.2 6.8, 6.6 9.4, 3.7 12.4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script type="module" src="/sound-fx.js"></script>
+<script>
+(() => {
+  let allProducts = [];
+
+  const productsGrid = document.getElementById('productsGrid');
+  const sheetBackdrop = document.getElementById('sheetBackdrop');
+  const sheetMark = document.getElementById('sheetMark');
+  const sheetName = document.getElementById('sheetName');
+  const sheetDomain = document.getElementById('sheetDomain');
+  const sheetVisit = document.getElementById('sheetVisit');
+  const sheetVisitLabel = document.getElementById('sheetVisitLabel');
+  const sheetVisitArrow = document.getElementById('sheetVisitArrow');
+  const sheetBody = document.getElementById('sheetBody');
+
+  const ARROW_VISIT = '<path d="M4.2 11.8 C 7 9.2, 9.5 6.8, 12 4.2" /><path d="M6.4 4.1 C 8.6 3.9, 10.4 4, 12.1 4.2 C 11.9 6.1, 11.8 7.9, 11.9 9.7" />';
+  const ARROW_DOWN = '<path d="M8.1 3.2 C 7.9 6.5, 8.1 9.5, 8 12.6" /><path d="M4.4 9.2 C 5.8 10.5, 7 11.6, 8 12.7 C 9.2 11.5, 10.4 10.3, 11.7 9.1" />';
+
+  sheetVisit.addEventListener('pointermove', (e) => {
+    const r = sheetVisit.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100;
+    const y = ((e.clientY - r.top) / r.height) * 100;
+    sheetVisit.style.setProperty('--mx', `${x.toFixed(1)}%`);
+    sheetVisit.style.setProperty('--my', `${y.toFixed(1)}%`);
+  });
+
+  function esc(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderGrid() {
+    if (!allProducts.length) {
+      productsGrid.innerHTML = '<div class="empty">nothing here yet.</div>';
+      return;
+    }
+
+    productsGrid.innerHTML = allProducts
+      .map((p) => {
+        const rightLink = p.download
+          ? `<a href="${esc(p.download)}" download="${esc(p.domain)}" class="product-domain">${esc(p.domain)} ↓</a>`
+          : `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="product-domain">${esc(p.domain)} ↗</a>`;
+
+        const mediaHtml = p.video
+          ? `<video class="screen-video" src="${esc(p.video)}" poster="${esc(p.preview)}" muted loop playsinline preload="metadata"></video>`
+          : p.full
+            ? `<img class="screen-img is-tall" src="${esc(p.full)}" alt="${esc(p.name)}" loading="eager" decoding="async" />`
+            : `<img class="screen-img" src="${esc(p.preview)}" alt="${esc(p.name)}" loading="eager" decoding="async" />`;
+
+        return `
+          <article class="product-card">
+            <div class="screen-frame" data-open="${esc(p.id)}" role="button" tabindex="0" aria-label="Preview ${esc(p.name)}">
+              ${mediaHtml}
+            </div>
+            <div class="product-row">
+              <div class="product-id">
+                <span class="product-mark"><img src="${esc(p.logo)}" alt="" width="22" height="22" loading="eager" decoding="async" /></span>
+                <button type="button" class="product-name" data-open="${esc(p.id)}">${esc(p.name)}</button>
+              </div>
+              ${rightLink}
+            </div>
+          </article>
+        `;
+      })
+      .join('');
+
+    setupCardMotion();
+  }
+
+  function measurePanFrame(frame) {
+    const img = frame.querySelector('.screen-img.is-tall');
+    if (!img || !img.naturalWidth) return;
+    const renderedH = (frame.clientWidth * img.naturalHeight) / img.naturalWidth;
+    const overflow = Math.max(0, Math.round(renderedH - frame.clientHeight));
+    if (overflow > 16) {
+      const dur = Math.min(10.5, Math.max(2.0, overflow / 175));
+      frame.style.setProperty('--pan-y', `-${overflow}px`);
+      frame.style.setProperty('--pan-dur', `${dur.toFixed(2)}s`);
+      frame.classList.add('can-pan');
+    } else {
+      frame.classList.remove('can-pan');
+      frame.style.removeProperty('--pan-y');
+      frame.style.removeProperty('--pan-dur');
+    }
+  }
+
+  let panResizeObserver = null;
+  function setupCardMotion() {
+    if (panResizeObserver) panResizeObserver.disconnect();
+    const frames = productsGrid.querySelectorAll('.screen-frame');
+    panResizeObserver = new ResizeObserver((entries) => {
+      entries.forEach((entry) => measurePanFrame(entry.target));
+    });
+
+    frames.forEach((frame) => {
+      const img = frame.querySelector('.screen-img.is-tall');
+      if (img) {
+        panResizeObserver.observe(frame);
+        if (img.complete) measurePanFrame(frame);
+        else img.addEventListener('load', () => measurePanFrame(frame), { once: true });
+      }
+      const video = frame.querySelector('.screen-video');
+      if (video) {
+        const card = frame.closest('.product-card');
+        card.addEventListener('pointerenter', () => { video.play().catch(() => {}); });
+        card.addEventListener('pointerleave', () => { video.pause(); video.currentTime = 0; });
+      }
+    });
+  }
+
+  let stageWalkthroughCleanup = null;
+  function stopStageWalkthrough() {
+    if (stageWalkthroughCleanup) {
+      stageWalkthroughCleanup();
+      stageWalkthroughCleanup = null;
+    }
+  }
+
+  function startStageWalkthrough(stageEl) {
+    stopStageWalkthrough();
+    if (!stageEl || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = 0;
+    let active = true;
+    let phase = 'wait-top';
+    let phaseElapsed = 0;
+    let lastTs = 0;
+    let pos = 0;
+    let returnStart = 0;
+
+    stageEl.scrollTop = 0;
+
+    const stopOnUser = () => {
+      active = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      stageEl.removeEventListener('wheel', stopOnUser);
+      stageEl.removeEventListener('touchstart', stopOnUser);
+      stageEl.removeEventListener('pointerdown', stopOnUser);
+    };
+
+    stageEl.addEventListener('wheel', stopOnUser, { passive: true });
+    stageEl.addEventListener('touchstart', stopOnUser, { passive: true });
+    stageEl.addEventListener('pointerdown', stopOnUser, { passive: true });
+
+    const tick = (ts) => {
+      if (!active) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs) / 1000);
+      lastTs = ts;
+
+      const maxScroll = Math.max(0, stageEl.scrollHeight - stageEl.clientHeight);
+      if (maxScroll < 12) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      if (phase === 'wait-top') {
+        phaseElapsed += dt;
+        if (phaseElapsed >= 0.65) {
+          phase = 'scroll-down';
+          phaseElapsed = 0;
+        }
+      } else if (phase === 'scroll-down') {
+        const speed = 82; // smooth, readable walkthrough px/s
+        pos = Math.min(maxScroll, pos + speed * dt);
+        stageEl.scrollTop = pos;
+        if (pos >= maxScroll - 0.5) {
+          phase = 'wait-bottom';
+          phaseElapsed = 0;
+        }
+      } else if (phase === 'wait-bottom') {
+        phaseElapsed += dt;
+        if (phaseElapsed >= 1.8) {
+          phase = 'return-top';
+          phaseElapsed = 0;
+          returnStart = pos;
+        }
+      } else if (phase === 'return-top') {
+        phaseElapsed += dt;
+        const dur = 0.85;
+        const t = Math.min(1, phaseElapsed / dur);
+        const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        pos = returnStart * (1 - ease);
+        stageEl.scrollTop = pos;
+        if (t >= 1) {
+          pos = 0;
+          phase = 'wait-top';
+          phaseElapsed = 0;
+        }
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    stageWalkthroughCleanup = stopOnUser;
+  }
+
+  function openSheet(id, pushUrl = true) {
+    const p = allProducts.find((item) => item.id === id);
+    if (!p) return;
+
+    sheetMark.innerHTML = `<img src="${esc(p.logo)}" alt="" width="28" height="28" />`;
+    sheetName.textContent = p.name;
+    sheetDomain.textContent = p.domain;
+
+    if (p.download) {
+      sheetVisit.href = p.download;
+      sheetVisit.removeAttribute('target');
+      sheetVisit.setAttribute('download', p.domain);
+      sheetVisit.dataset.kind = 'download';
+      sheetVisitLabel.textContent = 'download .ttf';
+      sheetVisitArrow.innerHTML = ARROW_DOWN;
+    } else {
+      sheetVisit.href = p.url;
+      sheetVisit.setAttribute('target', '_blank');
+      sheetVisit.removeAttribute('download');
+      sheetVisit.dataset.kind = 'visit';
+      sheetVisitLabel.textContent = 'visit';
+      sheetVisitArrow.innerHTML = ARROW_VISIT;
+    }
+
+    if (p.fontFamily) {
+      sheetBody.innerHTML = `
+        <div class="type-tester">
+          <div class="type-bar">
+            <span>type to test ${esc(p.name)}</span>
+            <label class="type-size-ctrl">
+              <span id="typeSizeVal">48px</span>
+              <input type="range" id="typeSizeSlider" min="28" max="92" value="48" aria-label="Font size" />
+            </label>
+          </div>
+          <textarea class="type-input" id="typeInput" rows="2" spellcheck="false" style="font-family: '${esc(p.fontFamily)}', Georgia, serif;">the quick brown fox jumps over the lazy dog!</textarea>
+          <div class="type-glyphs" style="font-family: '${esc(p.fontFamily)}', Georgia, serif;">a b c d e f g h i j k l m n o p q r s t u v w x y z<br>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</div>
+        </div>
+        ${p.summary ? `<p class="sheet-summary">${esc(p.summary)}</p>` : ''}
+      `;
+
+      const slider = document.getElementById('typeSizeSlider');
+      const sizeVal = document.getElementById('typeSizeVal');
+      const input = document.getElementById('typeInput');
+      if (slider && sizeVal && input) {
+        const autoFit = () => {
+          input.style.height = 'auto';
+          input.style.height = `${Math.max(140, input.scrollHeight)}px`;
+        };
+        requestAnimationFrame(autoFit);
+        input.addEventListener('input', autoFit);
+        slider.addEventListener('input', () => {
+          input.style.fontSize = `${slider.value}px`;
+          sizeVal.textContent = `${slider.value}px`;
+          autoFit();
+        });
+      }
+    } else if (p.video) {
+      sheetBody.innerHTML = `
+        <div class="sheet-stage">
+          <video class="stage-video" src="${esc(p.video)}" poster="${esc(p.preview)}" autoplay muted loop playsinline controls></video>
+        </div>
+        ${p.summary ? `<p class="sheet-summary">${esc(p.summary)}</p>` : ''}
+      `;
+    } else {
+      const screens = Array.isArray(p.screens) && p.screens.length > 0
+        ? p.screens
+        : [{ label: 'preview', src: p.full || p.preview, scrollable: Boolean(p.full) }];
+
+      const tabsHtml = screens.length > 1
+        ? `<div class="sheet-screens" id="screenTabs">
+            ${screens
+              .map(
+                (sc, i) =>
+                  `<button type="button" class="screen-tab${i === 0 ? ' is-active' : ''}" data-screen-idx="${i}">${esc(sc.label)}</button>`
+              )
+              .join('')}
+          </div>`
+        : '';
+
+      const renderStageScreen = (sc) => {
+        const isScrollable = Boolean(sc.scrollable);
+        stageEl.classList.toggle('is-scrollable', isScrollable);
+        stageEl.innerHTML = `<img id="sheetMainImg" class="${isScrollable ? 'stage-page' : ''}" src="${esc(sc.src)}" alt="${esc(p.name)}" />`;
+        const img = document.getElementById('sheetMainImg');
+        if (isScrollable) {
+          if (img.complete) startStageWalkthrough(stageEl);
+          else img.addEventListener('load', () => startStageWalkthrough(stageEl), { once: true });
+        } else {
+          stopStageWalkthrough();
+        }
+      };
+
+      sheetBody.innerHTML = `
+        <div class="sheet-stage" id="sheetStage"></div>
+        ${tabsHtml}
+        ${p.summary ? `<p class="sheet-summary">${esc(p.summary)}</p>` : ''}
+      `;
+
+      const stageEl = document.getElementById('sheetStage');
+      renderStageScreen(screens[0]);
+
+      const tabsEl = document.getElementById('screenTabs');
+      if (tabsEl) {
+        tabsEl.addEventListener('click', (e) => {
+          const btn = e.target.closest('[data-screen-idx]');
+          if (!btn) return;
+          const idx = Number(btn.dataset.screenIdx);
+          tabsEl.querySelectorAll('.screen-tab').forEach((el) => el.classList.toggle('is-active', el === btn));
+          renderStageScreen(screens[idx]);
+        });
+      }
+    }
+
+    sheetBackdrop.classList.add('is-open');
+    document.body.classList.add('modal-open');
+
+    if (pushUrl) {
+      const url = new URL(window.location.href);
+      url.searchParams.set('p', p.id);
+      history.replaceState(null, '', url);
+    }
+  }
+
+  function closeSheet() {
+    stopStageWalkthrough();
+    sheetBackdrop.classList.remove('is-open');
+    document.body.classList.remove('modal-open');
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('p')) {
+      url.searchParams.delete('p');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  productsGrid.addEventListener('click', (e) => {
+    const openEl = e.target.closest('[data-open]');
+    if (openEl) openSheet(openEl.dataset.open);
+  });
+
+  productsGrid.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const openEl = e.target.closest('[data-open]');
+    if (openEl) {
+      e.preventDefault();
+      openSheet(openEl.dataset.open);
+    }
+  });
+
+  document.getElementById('sheetCloseBtn').addEventListener('click', closeSheet);
+  sheetBackdrop.addEventListener('click', (e) => {
+    if (e.target === sheetBackdrop) closeSheet();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && sheetBackdrop.classList.contains('is-open')) {
+      closeSheet();
+    }
+  });
+
+  fetch('/data/products.json')
+    .then((r) => r.json())
+    .then((data) => {
+      allProducts = data.products || [];
+      renderGrid();
+      const pid = new URL(window.location.href).searchParams.get('p');
+      if (pid) openSheet(pid, false);
+    })
+    .catch(() => {
+      productsGrid.innerHTML = '<div class="empty">failed to load products.</div>';
+    });
+})();
+</script>
+</body>
+</html>
